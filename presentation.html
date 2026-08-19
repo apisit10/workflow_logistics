@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CR-2026-081 สรุปความคืบหน้า — Thunder Express ParcelTrack</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans Thai', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 3px solid var(--primary);
+            position: relative;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: var(--text);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-info { background: #dbeafe; color: #1e40af; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin: 12px 0;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f1f5f9;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        tr:hover { background: #f8fafc; }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--success));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+            padding: 16px 20px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 22px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .timeline-item.done::before { background: var(--success); box-shadow: 0 0 0 2px var(--success); }
+        .timeline-item.active::before { background: var(--warning); box-shadow: 0 0 0 2px var(--warning); }
+        .timeline-item.pending::before { background: var(--border); box-shadow: 0 0 0 2px var(--border); }
+        .timeline-item.done { border-left-color: var(--success); }
+        .timeline-item.active { border-left-color: var(--warning); }
+        .timeline-item.pending { border-left-color: var(--border); }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            transition: width 0.3s ease;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 30px 0;
+        }
+
+        .flow-box {
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            min-width: 130px;
+        }
+
+        .flow-box.done { background: #d1fae5; color: #065f46; border: 2px solid #059669; }
+        .flow-box.active { background: #fef3c7; color: #92400e; border: 2px solid #d97706; }
+        .flow-box.pending { background: #f1f5f9; color: #64748b; border: 2px solid #e2e8f0; }
+
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+
+        .tech-tag {
+            padding: 8px 16px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1e40af;
+        }
+
+        .decision-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .decision-item:last-child { border-bottom: none; }
+
+        .decision-label {
+            font-weight: 600;
+            min-width: 200px;
+            color: var(--text);
+        }
+
+        .decision-value {
+            color: var(--text-muted);
+        }
+
+        .architecture-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 30px;
+            border-radius: 12px;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .highlight-row { background: #fef3c7 !important; }
+
+        ul { padding-left: 24px; margin: 8px 0; }
+        li { margin: 6px 0; }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        @media print {
+            .slide {
+                page-break-after: always;
+                min-height: auto;
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .slide { padding: 30px 20px; }
+            .grid-2, .grid-3, .two-col { grid-template-columns: 1fr; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: หน้าปก -->
+<section class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: white;">
+    <span class="slide-number" style="color: rgba(255,255,255,0.7);">1 / 10</span>
+    <h1 style="color: white; font-size: 3.2rem;">CR-2026-081</h1>
+    <p class="subtitle" style="color: rgba(255,255,255,0.9); font-size: 1.5rem;">
+        ระบบกระทบยอด COD & Webhook แจ้งเตือนร้านค้า
+    </p>
+    <p style="font-size: 1.1rem; color: rgba(255,255,255,0.8); margin-top: 20px;">
+        Thunder Express ParcelTrack Service
+    </p>
+    <div style="margin-top: 40px; display: flex; gap: 20px; flex-wrap: wrap;">
+        <div class="tech-tag" style="background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); color: white;">
+            Python 3.12
+        </div>
+        <div class="tech-tag" style="background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); color: white;">
+            FastAPI
+        </div>
+        <div class="tech-tag" style="background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); color: white;">
+            SQLite / SQLAlchemy Core
+        </div>
+        <div class="tech-tag" style="background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); color: white;">
+            AI-DLC Workflow
+        </div>
+    </div>
+    <div style="margin-top: 60px; font-size: 0.95rem; color: rgba(255,255,255,0.6);">
+        Group 3 Logistics &bull; 19 สิงหาคม 2569
+    </div>
+</section>
+
+<!-- Slide 2: ภาพรวมโปรเจกต์ -->
+<section class="slide">
+    <span class="slide-number">2 / 10</span>
+    <h2>ภาพรวมโปรเจกต์</h2>
+    <p class="subtitle">ต่อยอดฟีเจอร์ใหม่บนระบบ ParcelTrack ที่มีอยู่แล้ว (Brownfield)</p>
+
+    <div class="two-col">
+        <div>
+            <div class="card">
+                <h3>ปัญหาทางธุรกิจ</h3>
+                <ul>
+                    <li><strong>ร้านค้า</strong> เรียก GET /parcels/{id} ถี่มาก (~20 req/s รวมกัน)</li>
+                    <li><strong>การเงิน</strong> ปิดยอดรายวันด้วยกระดาษและปากกา</li>
+                    <li><strong>ไม่เห็นส่วนต่าง COD</strong> จนกว่าสิ้นสัปดาห์</li>
+                </ul>
+            </div>
+            <div class="card" style="margin-top: 16px;">
+                <h3>แนวทางแก้ไข</h3>
+                <ul>
+                    <li>ระบบ <strong>Webhook</strong> แบบ push แทนการ poll</li>
+                    <li><strong>กระทบยอด COD</strong> ตัดรอบ 20:00 น. เวลาไทย</li>
+                    <li><strong>หน้าจอการเงิน</strong> สำหรับปิดยอดแบบ visual</li>
+                </ul>
+            </div>
+        </div>
+        <div>
+            <div class="card">
+                <h3>ข้อจำกัดสำคัญ</h3>
+                <ul>
+                    <li>ห้ามกระทบ API เดิม (backward compatible)</li>
+                    <li>ไม่ใช้ dependency ภายนอก (ไม่มี CDN, message broker)</li>
+                    <li>เงินเก็บเป็นหน่วยสตางค์ (integer satang)</li>
+                    <li>3 test เดิมต้องผ่านโดยไม่แก้ไข</li>
+                    <li>Timestamp เป็น UTC string ลงท้าย "Z"</li>
+                </ul>
+            </div>
+            <div class="card" style="margin-top: 16px;">
+                <h3>การประเมินเบื้องต้น</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+                    <div><strong>ประเภท:</strong> Brownfield</div>
+                    <div><strong>ขอบเขต:</strong> Feature</div>
+                    <div><strong>ความซับซ้อน:</strong> สูง</div>
+                    <div><strong>ทีม:</strong> ขนาดกลาง (4-8 คน)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: ความคืบหน้า AI-DLC Workflow -->
+<section class="slide">
+    <span class="slide-number">3 / 10</span>
+    <h2>ความคืบหน้า AI-DLC Workflow</h2>
+    <p class="subtitle">สถานะปัจจุบัน: หน่วย Webhooks อยู่ในขั้นวางแผนงาน (Tasks)</p>
+
+    <div class="flow-diagram">
+        <div class="flow-box done">1. บริบท</div>
+        <span class="flow-arrow">&#10132;</span>
+        <div class="flow-box done">2. ความต้องการ</div>
+        <span class="flow-arrow">&#10132;</span>
+        <div class="flow-box done">3. แบ่งหน่วยงาน</div>
+        <span class="flow-arrow">&#10132;</span>
+        <div class="flow-box done">4. ออกแบบ<br><small>(Webhooks)</small></div>
+        <span class="flow-arrow">&#10132;</span>
+        <div class="flow-box active">5. วางแผนงาน<br><small>(Webhooks)</small></div>
+        <span class="flow-arrow">&#10132;</span>
+        <div class="flow-box pending">6. เขียนโค้ด</div>
+        <span class="flow-arrow">&#10132;</span>
+        <div class="flow-box pending">7. Build & Test</div>
+        <span class="flow-arrow">&#10132;</span>
+        <div class="flow-box pending">8. Deploy</div>
+    </div>
+
+    <div style="margin-top: 30px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-weight: 600;">ความคืบหน้าโดยรวม</span>
+            <span style="color: var(--text-muted);">~45%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 45%;"></div>
+        </div>
+    </div>
+
+    <div class="grid-3" style="margin-top: 30px;">
+        <div class="card stat-box">
+            <div class="stat-number">5</div>
+            <div class="stat-label">เฟสที่เสร็จแล้ว</div>
+        </div>
+        <div class="card stat-box">
+            <div class="stat-number">10</div>
+            <div class="stat-label">User Stories</div>
+        </div>
+        <div class="card stat-box">
+            <div class="stat-number">3</div>
+            <div class="stat-label">หน่วยงาน (Units)</div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: เฟส 1 - บริบท -->
+<section class="slide">
+    <span class="slide-number">4 / 10</span>
+    <h2>เฟส 1: วิเคราะห์บริบท (Context)</h2>
+    <p class="subtitle">สแกนโค้ดเบสและวิเคราะห์ระบบที่มีอยู่ <span class="badge badge-success">อนุมัติแล้ว</span></p>
+
+    <div class="two-col">
+        <div>
+            <h3>ระบบเดิมที่มีอยู่</h3>
+            <table>
+                <tr><th>ส่วนประกอบ</th><th>รายละเอียด</th></tr>
+                <tr><td>จุดเข้าหลัก</td><td><code>app/main.py</code> (5 endpoints)</td></tr>
+                <tr><td>ฐานข้อมูล</td><td><code>app/db.py</code> (3 ตาราง)</td></tr>
+                <tr><td>สถาปัตยกรรม</td><td>Flat monolith, ไม่มี service layer</td></tr>
+                <tr><td>ทดสอบ</td><td><code>tests/test_parcels.py</code></td></tr>
+            </table>
+
+            <h3 style="margin-top: 24px;">Endpoints ที่มีอยู่</h3>
+            <table>
+                <tr><th>Method</th><th>Path</th></tr>
+                <tr><td>POST</td><td>/parcels</td></tr>
+                <tr><td>GET</td><td>/parcels/{parcel_id}</td></tr>
+                <tr><td>PUT</td><td>/parcels/{parcel_id}/status</td></tr>
+                <tr><td>POST</td><td>/parcels/{parcel_id}/cod</td></tr>
+                <tr><td>GET</td><td>/riders/{rider_id}/parcels</td></tr>
+            </table>
+        </div>
+        <div>
+            <h3>หนี้ทางเทคนิค (Technical Debt)</h3>
+            <div class="card" style="border-left: 4px solid var(--danger);">
+                <ul>
+                    <li><strong>เงินเป็น Float</strong> &mdash; cod_amount เก็บเป็น Float (โค้ดใหม่ใช้ integer satang)</li>
+                    <li><strong>ไม่ตรวจสอบสถานะ</strong> &mdash; รับ string อะไรก็ได้</li>
+                    <li><strong>Race condition</strong> &mdash; การสร้าง ID ไม่เป็น atomic</li>
+                    <li><strong>ไม่มี authentication</strong> &mdash; endpoint เปิดทั้งหมด</li>
+                    <li><strong>Timestamp เป็น string</strong> &mdash; ไม่มี native datetime</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-top: 24px;">ผลกระทบต่อระบบ</h3>
+            <div class="card">
+                <ul>
+                    <li><code>app/main.py</code> &mdash; ต่อยอด (ผูก webhook dispatch)</li>
+                    <li><code>app/db.py</code> &mdash; ต่อยอด (เพิ่มตารางใหม่)</li>
+                    <li>โมดูลใหม่: webhooks, COD, หน้าจอการเงิน</li>
+                    <li>Test เดิม: ต้องผ่านโดยไม่แก้ไข</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: เฟส 2 - ความต้องการ -->
+<section class="slide">
+    <span class="slide-number">5 / 10</span>
+    <h2>เฟส 2: ความต้องการ (Requirements)</h2>
+    <p class="subtitle">10 User Stories พร้อมเกณฑ์ยอมรับแบบ EARS <span class="badge badge-success">อนุมัติแล้ว</span></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>รหัส</th>
+                <th>ชื่อ</th>
+                <th>กลุ่ม</th>
+                <th>ลำดับความสำคัญ</th>
+                <th>ขึ้นกับ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>US-001</td><td>ลงทะเบียน Webhook</td><td>Webhooks</td><td><span class="badge badge-danger">สูง</span></td><td>&mdash;</td></tr>
+            <tr><td>US-002</td><td>ส่ง Webhook Event</td><td>Webhooks</td><td><span class="badge badge-danger">สูง</span></td><td>US-001</td></tr>
+            <tr><td>US-003</td><td>Retry แบบ Exponential Backoff</td><td>Webhooks</td><td><span class="badge badge-danger">สูง</span></td><td>US-002</td></tr>
+            <tr><td>US-004</td><td>ดู Log การส่ง Webhook</td><td>Webhooks</td><td><span class="badge badge-info">กลาง</span></td><td>US-002</td></tr>
+            <tr class="highlight-row"><td>US-005</td><td>สรุป COD รายวัน</td><td>COD</td><td><span class="badge badge-danger">สูง</span></td><td>&mdash;</td></tr>
+            <tr class="highlight-row"><td>US-006</td><td>ขอบเขตวันปิดยอด (20:00 BKK)</td><td>COD</td><td><span class="badge badge-danger">สูง</span></td><td>US-005</td></tr>
+            <tr class="highlight-row"><td>US-007</td><td>ทำเครื่องหมายว่าปิดยอดแล้ว</td><td>COD</td><td><span class="badge badge-info">กลาง</span></td><td>US-005</td></tr>
+            <tr><td>US-008</td><td>หน้าจอการเงิน &mdash; เลือกวัน + ตาราง</td><td>หน้าจอ</td><td><span class="badge badge-danger">สูง</span></td><td>US-005, US-007</td></tr>
+            <tr><td>US-009</td><td>หน้าจอการเงิน &mdash; เน้นปัญหา</td><td>หน้าจอ</td><td><span class="badge badge-info">กลาง</span></td><td>US-008</td></tr>
+            <tr><td>US-010</td><td>หน้าจอการเงิน &mdash; ปุ่มปิดยอด</td><td>หน้าจอ</td><td><span class="badge badge-warning">ต่ำ</span></td><td>US-007, US-008</td></tr>
+        </tbody>
+    </table>
+
+    <div class="grid-3" style="margin-top: 20px;">
+        <div class="card" style="text-align: center;">
+            <div style="font-size: 1.8rem; font-weight: 700; color: var(--danger);">6</div>
+            <div style="color: var(--text-muted); font-size: 0.85rem;">ความสำคัญสูง</div>
+        </div>
+        <div class="card" style="text-align: center;">
+            <div style="font-size: 1.8rem; font-weight: 700; color: var(--primary);">3</div>
+            <div style="color: var(--text-muted); font-size: 0.85rem;">ความสำคัญกลาง</div>
+        </div>
+        <div class="card" style="text-align: center;">
+            <div style="font-size: 1.8rem; font-weight: 700; color: var(--warning);">1</div>
+            <div style="color: var(--text-muted); font-size: 0.85rem;">ความสำคัญต่ำ</div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: เฟส 3 - แบ่งหน่วยงาน -->
+<section class="slide">
+    <span class="slide-number">6 / 10</span>
+    <h2>เฟส 3: แบ่งหน่วยงาน (Decomposition)</h2>
+    <p class="subtitle">แบ่งตาม Domain-Driven Design เป็น 3 หน่วย <span class="badge badge-success">อนุมัติแล้ว</span></p>
+
+    <div class="grid-3">
+        <div class="card" style="border-top: 4px solid var(--primary);">
+            <div class="card-header">
+                <div class="card-icon" style="background: #dbeafe;">&#128268;</div>
+                <div>
+                    <h3 style="margin-bottom: 0;">หน่วย 1: Webhooks</h3>
+                    <span class="badge badge-warning">กำลังดำเนินการ</span>
+                </div>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 12px;">แจ้งเตือนร้านค้าแบบ push เมื่อสถานะพัสดุเปลี่ยน</p>
+            <ul>
+                <li>ลงทะเบียน (CRUD)</li>
+                <li>ส่งพร้อมลายเซ็น HMAC</li>
+                <li>Retry แบบ exponential backoff</li>
+                <li>ดู log การส่ง</li>
+            </ul>
+            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+                <strong>Stories:</strong> US-001 – US-004<br>
+                <strong>ความซับซ้อน:</strong> สูง
+            </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--success);">
+            <div class="card-header">
+                <div class="card-icon" style="background: #d1fae5;">&#128176;</div>
+                <div>
+                    <h3 style="margin-bottom: 0;">หน่วย 2: กระทบยอด COD</h3>
+                    <span class="badge badge-info">รอดำเนินการ</span>
+                </div>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 12px;">สรุป COD รายวันตัดรอบ 20:00 น. เวลาไทย</p>
+            <ul>
+                <li>สรุปยอดรายไรเดอร์</li>
+                <li>ขอบเขตวันปิดยอด</li>
+                <li>แจ้งเตือนส่วนต่าง (>50 บาท)</li>
+                <li>ทำเครื่องหมายปิดยอด</li>
+            </ul>
+            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+                <strong>Stories:</strong> US-005 – US-007<br>
+                <strong>ความซับซ้อน:</strong> ปานกลาง
+            </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--warning);">
+            <div class="card-header">
+                <div class="card-icon" style="background: #fef3c7;">&#128187;</div>
+                <div>
+                    <h3 style="margin-bottom: 0;">หน่วย 3: หน้าจอการเงิน</h3>
+                    <span class="badge badge-info">รอดำเนินการ</span>
+                </div>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 12px;">หน้าเว็บสำหรับทีมการเงินดูยอดและปิดรายวัน</p>
+            <ul>
+                <li>เลือกวันที่ + ตารางสรุป</li>
+                <li>เน้นแถวที่มีปัญหา (flagged)</li>
+                <li>ปุ่มปิดยอดรายไรเดอร์</li>
+                <li>ไม่พึ่ง dependency ภายนอก</li>
+            </ul>
+            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+                <strong>Stories:</strong> US-008 – US-010<br>
+                <strong>ความซับซ้อน:</strong> ต่ำ
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 24px;">
+        <h3>ลำดับการพัฒนา</h3>
+        <div class="flow-diagram">
+            <div class="flow-box active" style="min-width: 200px;">ระยะ 1: Webhooks<br><small>สำคัญสุด, ทำได้เลย</small></div>
+            <span class="flow-arrow">&#10132;</span>
+            <div class="flow-box pending" style="min-width: 200px;">ระยะ 2: กระทบยอด COD<br><small>อ่านข้อมูลเดิม</small></div>
+            <span class="flow-arrow">&#10132;</span>
+            <div class="flow-box pending" style="min-width: 200px;">ระยะ 3: หน้าจอการเงิน<br><small>ใช้ COD API</small></div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: เฟส 4 - ออกแบบ Webhooks -->
+<section class="slide">
+    <span class="slide-number">7 / 10</span>
+    <h2>เฟส 4: ออกแบบ Webhooks</h2>
+    <p class="subtitle">สถาปัตยกรรมและการตัดสินใจทางเทคนิค <span class="badge badge-success">อนุมัติแล้ว</span></p>
+
+    <div class="architecture-box">
+&#9484;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9488;
+&#9474;                    FastAPI Application                        &#9474;
+&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508;
+&#9474;  app/main.py                                                  &#9474;
+&#9474;    PUT /parcels/{id}/status &#9472;&#9472;&#9488;                               &#9474;
+&#9474;                              &#9474; ยิง BackgroundTask              &#9474;
+&#9474;  app/webhooks.py (ใหม่)      &#9660;                               &#9474;
+&#9474;    POST /webhooks/subscriptions     (ลงทะเบียน)                 &#9474;
+&#9474;    GET  /webhooks/subscriptions/{merchant_id}                   &#9474;
+&#9474;    GET  /webhooks/deliveries        (ดู log)                    &#9474;
+&#9474;    dispatch_webhook(parcel_id, status, merchant_id)             &#9474;
+&#9474;    retry_pending_deliveries() &#8592; เรียกตอน startup                 &#9474;
+&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508;
+&#9474;  app/db.py (ขยาย)                                              &#9474;
+&#9474;    + ตาราง webhook_subscriptions                                &#9474;
+&#9474;    + ตาราง webhook_deliveries                                   &#9474;
+&#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9496;
+          &#9474;                              &#9474;
+          &#9660;                              &#9660;
+    &#9484;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9488;              &#9484;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9488;
+    &#9474;  SQLite   &#9474;              &#9474;  Merchant Endpoint &#9474;
+    &#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9496;              &#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9496;</div>
+
+    <div class="grid-2" style="margin-top: 24px;">
+        <div class="card">
+            <h3>การตัดสินใจออกแบบหลัก</h3>
+            <div class="decision-item">
+                <span class="decision-label">งานเบื้องหลัง</span>
+                <span class="decision-value">asyncio (FastAPI BackgroundTasks)</span>
+            </div>
+            <div class="decision-item">
+                <span class="decision-label">เก็บ Retry</span>
+                <span class="decision-value">ตาราง SQLite, โหลดใหม่ตอน startup</span>
+            </div>
+            <div class="decision-item">
+                <span class="decision-label">จุดเริ่มส่ง</span>
+                <span class="decision-value">ฝังใน handler update_status เดิม</span>
+            </div>
+            <div class="decision-item">
+                <span class="decision-label">รูปแบบ HMAC</span>
+                <span class="decision-value">sha256=&lt;hex&gt; (แบบ GitHub)</span>
+            </div>
+            <div class="decision-item">
+                <span class="decision-label">Event ID</span>
+                <span class="decision-value">UUID4</span>
+            </div>
+        </div>
+        <div class="card">
+            <h3>State Machine ของการส่ง</h3>
+            <div class="flow-diagram" style="padding: 10px 0;">
+                <div class="flow-box pending" style="min-width: 90px; font-size: 0.8rem;">pending</div>
+                <span class="flow-arrow">&#10132;</span>
+                <div class="flow-box active" style="min-width: 90px; font-size: 0.8rem;">attempting</div>
+                <span class="flow-arrow">&#10132;</span>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <div class="flow-box done" style="min-width: 90px; font-size: 0.8rem;">delivered</div>
+                    <div class="flow-box" style="min-width: 90px; font-size: 0.8rem; background: #fef3c7; border: 2px solid #d97706; color: #92400e;">retrying</div>
+                    <div class="flow-box" style="min-width: 90px; font-size: 0.8rem; background: #fee2e2; border: 2px solid #dc2626; color: #991b1b;">failed</div>
+                </div>
+            </div>
+            <p style="margin-top: 12px; color: var(--text-muted); font-size: 0.9rem;">
+                Retry สูงสุด 5 ครั้ง แบบ exponential backoff:<br>
+                10 วิ &rarr; 30 วิ &rarr; 90 วิ &rarr; 270 วิ &rarr; 810 วิ
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: เฟส 5 - วางแผนงาน (ปัจจุบัน) -->
+<section class="slide">
+    <span class="slide-number">8 / 10</span>
+    <h2>เฟส 5: วางแผนงาน (Tasks) &mdash; ปัจจุบัน</h2>
+    <p class="subtitle">แผนงานเขียนโค้ด Webhooks <span class="badge badge-warning">กำลังดำเนินการ</span></p>
+
+    <div class="two-col">
+        <div>
+            <div class="card">
+                <h3>การตัดสินใจวางแผนงาน</h3>
+                <div class="decision-item">
+                    <span class="decision-label">แบ่งงานตาม</span>
+                    <span class="decision-value">Component (งานละเรื่องเดียว)</span>
+                </div>
+                <div class="decision-item">
+                    <span class="decision-label">วิธีทดสอบ</span>
+                    <span class="decision-value">เขียนโค้ดก่อน แล้วเขียน test ทีหลัง</span>
+                </div>
+                <div class="decision-item">
+                    <span class="decision-label">ลำดับ</span>
+                    <span class="decision-value">Data model &rarr; API &rarr; Dispatch &rarr; Retry &rarr; Integration &rarr; Tests</span>
+                </div>
+                <div class="decision-item">
+                    <span class="decision-label">รูปแบบทำงาน</span>
+                    <span class="decision-value">ทำทีละงาน (Sequential)</span>
+                </div>
+                <div class="decision-item">
+                    <span class="decision-label">ขนาดงาน</span>
+                    <span class="decision-value">งานเล็ก เรื่องเดียว (Single-concern)</span>
+                </div>
+                <div class="decision-item">
+                    <span class="decision-label">ทดสอบ Integration</span>
+                    <span class="decision-value">ใช้ webhook_receiver.py + mock httpx</span>
+                </div>
+            </div>
+        </div>
+        <div>
+            <div class="card">
+                <h3>ลำดับงานที่คาดไว้</h3>
+                <div class="timeline">
+                    <div class="timeline-item pending">
+                        <strong>งาน 1:</strong> Data Model<br>
+                        <small>เพิ่มตาราง webhook_subscriptions + webhook_deliveries</small>
+                    </div>
+                    <div class="timeline-item pending">
+                        <strong>งาน 2:</strong> Subscriptions API<br>
+                        <small>POST/GET endpoint ลงทะเบียน</small>
+                    </div>
+                    <div class="timeline-item pending">
+                        <strong>งาน 3:</strong> Dispatch + ลายเซ็น<br>
+                        <small>HMAC-SHA256, event payload, BackgroundTasks</small>
+                    </div>
+                    <div class="timeline-item pending">
+                        <strong>งาน 4:</strong> Retry Logic<br>
+                        <small>Exponential backoff, โหลดใหม่ตอน startup</small>
+                    </div>
+                    <div class="timeline-item pending">
+                        <strong>งาน 5:</strong> ผูกกับระบบเดิม<br>
+                        <small>เชื่อมกับ PUT /parcels/{id}/status</small>
+                    </div>
+                    <div class="timeline-item pending">
+                        <strong>งาน 6:</strong> เขียน Tests<br>
+                        <small>Integration tests ด้วย httpx + mock</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: สรุปการตัดสินใจ -->
+<section class="slide">
+    <span class="slide-number">9 / 10</span>
+    <h2>สรุปการตัดสินใจทั้งหมด</h2>
+    <p class="subtitle">Decision gate ทุกจุดผ่านการอนุมัติเรียบร้อย</p>
+
+    <div class="grid-2">
+        <div class="card">
+            <h3>&#9989; ความต้องการ (D1)</h3>
+            <table>
+                <tr><td>ลำดับความสำคัญ</td><td>Webhooks ก่อน แล้วค่อย COD + หน้าจอ</td></tr>
+                <tr><td>Webhook Payload</td><td>ข้อมูลน้อย (parcel_id, status, timestamp)</td></tr>
+                <tr><td>ยอด COD ไม่ตรง</td><td>รับไว้ + ตั้งธง (flag)</td></tr>
+                <tr><td>การเปลี่ยนสถานะ</td><td>ปล่อยตามเดิม (backward compat)</td></tr>
+                <tr><td>Retry</td><td>Exponential backoff (5 ครั้ง)</td></tr>
+                <tr><td>หน้าจอการเงิน</td><td>HTML + vanilla JS ธรรมดา</td></tr>
+            </table>
+        </div>
+        <div class="card">
+            <h3>&#9989; แบ่งหน่วยงาน (D2)</h3>
+            <table>
+                <tr><td>ต้องแบ่งไหม?</td><td>แบ่ง &mdash; 3 domain ชัดเจน</td></tr>
+                <tr><td>สถาปัตยกรรม</td><td>Modular Monolith</td></tr>
+                <tr><td>กลยุทธ์</td><td>Domain-Driven</td></tr>
+                <tr><td>Foundation Unit</td><td>ไม่มี (แต่ละหน่วยจัดการเอง)</td></tr>
+                <tr><td>หน่วยงาน</td><td>Webhooks / COD / หน้าจอ</td></tr>
+                <tr><td>ลำดับ</td><td>A &rarr; B &rarr; C</td></tr>
+            </table>
+        </div>
+        <div class="card">
+            <h3>&#9989; ออกแบบ Webhooks (D3)</h3>
+            <table>
+                <tr><td>งานเบื้องหลัง</td><td>asyncio (FastAPI BackgroundTasks)</td></tr>
+                <tr><td>เก็บ Retry</td><td>ตาราง SQLite</td></tr>
+                <tr><td>จุดเริ่มส่ง</td><td>ฝังใน handler เดิม</td></tr>
+                <tr><td>HMAC</td><td>sha256=&lt;hex&gt;</td></tr>
+                <tr><td>สถานะการส่ง</td><td>5 สถานะ (state machine ละเอียด)</td></tr>
+                <tr><td>การทดสอบ</td><td>Integration + mock httpx</td></tr>
+            </table>
+        </div>
+        <div class="card">
+            <h3>&#9989; วางแผนงาน Webhooks (D4)</h3>
+            <table>
+                <tr><td>แบ่งงานตาม</td><td>Component</td></tr>
+                <tr><td>วิธีทดสอบ</td><td>เขียนโค้ดก่อน test ทีหลัง</td></tr>
+                <tr><td>ลำดับ</td><td>Data &rarr; API &rarr; Logic &rarr; Tests</td></tr>
+                <tr><td>Integration</td><td>webhook_receiver.py + mock</td></tr>
+                <tr><td>ขนาดงาน</td><td>เรื่องเดียวต่อ task</td></tr>
+                <tr><td>รูปแบบ</td><td>ทีละงาน (Sequential)</td></tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: สิ่งที่ต้องทำต่อ -->
+<section class="slide">
+    <span class="slide-number">10 / 10</span>
+    <h2>สิ่งที่ต้องทำต่อ</h2>
+    <p class="subtitle">งานที่เหลือเพื่อทำ CR-2026-081 ให้สำเร็จ</p>
+
+    <div class="timeline" style="max-width: 800px;">
+        <div class="timeline-item done">
+            <strong>&#9989; เสร็จแล้ว: เฟสร่วม (Shared Phases)</strong>
+            <p style="color: var(--text-muted); margin-top: 4px;">บริบท, ความต้องการ, แบ่งหน่วยงาน</p>
+        </div>
+        <div class="timeline-item done">
+            <strong>&#9989; เสร็จแล้ว: ออกแบบ Webhooks</strong>
+            <p style="color: var(--text-muted); margin-top: 4px;">สถาปัตยกรรม, data model, API spec, components, แผนการ integrate</p>
+        </div>
+        <div class="timeline-item active">
+            <strong>&#9203; กำลังทำ: วางแผนงาน Webhooks</strong>
+            <p style="color: var(--text-muted); margin-top: 4px;">กำลังสร้างรายการงานพร้อมลำดับการทำ</p>
+        </div>
+        <div class="timeline-item pending">
+            <strong>&#11093; ถัดไป: เขียนโค้ด Webhooks</strong>
+            <p style="color: var(--text-muted); margin-top: 4px;">เขียนโค้ดตามแบบที่ออกไว้ &mdash; ประมาณ 6 งาน</p>
+        </div>
+        <div class="timeline-item pending">
+            <strong>&#11093; ต่อ: กระทบยอด COD (ออกแบบ &rarr; วางแผน &rarr; เขียนโค้ด)</strong>
+            <p style="color: var(--text-muted); margin-top: 4px;">สรุปรายวัน, ตัดรอบ 20:00 BKK, ปิดยอดรายไรเดอร์</p>
+        </div>
+        <div class="timeline-item pending">
+            <strong>&#11093; ต่อ: หน้าจอการเงิน (ออกแบบ &rarr; วางแผน &rarr; เขียนโค้ด)</strong>
+            <p style="color: var(--text-muted); margin-top: 4px;">หน้า HTML, เลือกวันที่, เน้นปัญหา, ปุ่มปิดยอด</p>
+        </div>
+        <div class="timeline-item pending">
+            <strong>&#11093; สุดท้าย: Build & Test</strong>
+            <p style="color: var(--text-muted); margin-top: 4px;">รวมระบบ, รันทุก test, ผ่าน quality gate</p>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 30px; background: linear-gradient(135deg, #eff6ff, #dbeafe);">
+        <h3>เป้าหมายการ Demo ให้ผ่าน</h3>
+        <div class="grid-3">
+            <div>
+                <strong>&#128268; Webhooks</strong>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">
+                    ลงทะเบียน M-100 &rarr; อัปเดตสถานะ &rarr; receiver ได้รับ event พร้อมลายเซ็นภายใน 30 วิ. หยุด receiver &rarr; เห็น 5 retry ใน log.
+                </p>
+            </div>
+            <div>
+                <strong>&#128176; สรุป COD</strong>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">
+                    GET /cod/summary?date=2026-09-15 ตรงกับ CSV ที่คาดไว้. date=2026-09-16 ได้ 3 แถว (พิสูจน์ว่าตัดรอบ 20:00 BKK จริง)
+                </p>
+            </div>
+            <div>
+                <strong>&#128187; หน้าจอการเงิน</strong>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">
+                    เปิด /finance &rarr; เลือกวัน &rarr; ไรเดอร์ที่มีปัญหาเด่นชัด &rarr; กด tick ปิดยอดได้
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+version: "1.0.0"
+feature: "cr-2026-081"
+language: "en"
+platform: "kiro"
+created: "2026-08-19T13:24:00Z"
+updated: "2026-08-19T13:24:00Z"
+state:
+  status: "active"
+  scope: "feature"
+  sharedPhases: ["context", "requirements", "decomposition"]
+  mode: "incremental"
+  foundationSkipped: false
+  implementationMode: null
+  quickPath: false
+artifacts:
+  context:
+    status: "approved"
+    timestamp: "2026-08-19T13:24:00Z"
+    files: [context.md]
+  requirements:
+    status: "approved"
+    timestamp: "2026-08-19T13:28:00Z"
+    files: [requirements.md]
+  decomposition:
+    status: "approved"
+    timestamp: "2026-08-19T13:30:00Z"
+    files: [units.md]
+implementation:
+  totalTasks: 0
+  completedTasks: 0
+  currentTask: null
+  currentWave: null
+context-summary:
+  type: "Brownfield"
+  scope: "feature"
+  stack: "Python 3.12 / FastAPI / SQLite (SQLAlchemy Core)"
+  architecture: "Single-module flat monolith"
+  feature: "Add merchant status webhooks, daily COD reconciliation with 20:00 BKK cutoff, and finance reconciliation screen"
+  impact: "Extends existing"
+  complexity: "High"
+  teamSize: "Medium (4-8)"
+  recommendations:
+    personas: false
+    units: true
+    nfr: false
+decisions:
+  requirements:
+    priority: "Webhooks first, then COD + screen"
+    webhookPayload: "Minimal event (parcel_id, status, timestamp, event_id)"
+    codDiscrepancy: "Accept and flag"
+    statusTransitions: "Leave as-is"
+    retryStrategy: "Exponential backoff (10s, 30s, 90s, 270s, 810s)"
+    financeScreen: "Plain HTML + vanilla JS"
+    personas: "No"
+    teamSize: "Medium (4-8)"
+steering:
+  updatedBy:
+    product: [context]
+    tech: [context]
+    structure: [context]
+units:
+  - name: "webhooks"
+    status: "in-progress"
+    phase: "implement"
+    stories: ["US-001", "US-002", "US-003", "US-004"]
+    artifacts:
+      design:
+        status: "approved"
+        timestamp: "2026-08-19T14:18:00Z"
+        files: [design.md, design/data-model.md, design/api-spec.md, design/components.md, design/integration.md, design/implementation.md]
+      tasks:
+        status: "approved"
+        timestamp: "2026-08-19T14:22:00Z"
+        files: [tasks.md]
+        totalTasks: 7
+    decisions:
+      design:
+        backgroundTasks: "asyncio (FastAPI BackgroundTasks)"
+        retryPersistence: "SQLite retry table"
+        dispatchTrigger: "Inline in update_status handler"
+        hmacFormat: "sha256=<hex>"
+        eventId: "UUID4"
+        deliveryStates: "Detailed (pending/attempting/delivered/retrying/failed)"
+        testing: "Integration tests with httpx TestClient"
+        observability: "Minimal (logging + health)"
+        errorTracking: "Log-based"
+        lifecycle: "Basic health endpoint"
+  - name: "cod-reconciliation"
+    status: "pending"
+    phase: null
+    stories: ["US-005", "US-006", "US-007"]
+  - name: "finance-screen"
+    status: "pending"
+    phase: null
+    stories: ["US-008", "US-009", "US-010"]
