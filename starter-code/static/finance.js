@@ -56,9 +56,9 @@
         var html = "";
         for (var i = 0; i < rows.length; i++) {
             var r = rows[i];
-            var rowClass = r.flagged ? ' class="flagged"' : "";
-            html += "<tr" + rowClass + ">";
-            html += "<td>" + escapeHtml(r.rider_id) + "</td>";
+            var rowClass = r.flagged ? "flagged" : "";
+            html += '<tr class="summary-row ' + rowClass + '" data-rider="' + escapeAttr(r.rider_id) + '">';
+            html += '<td class="rider-cell"><span class="expand-icon">&#9654;</span> ' + escapeHtml(r.rider_id) + "</td>";
             html += '<td class="num">' + r.parcels + "</td>";
             html += '<td class="num">' + formatThb(r.expected_thb) + "</td>";
             html += '<td class="num">' + formatThb(r.recorded_thb) + "</td>";
@@ -66,6 +66,10 @@
             html += "<td>" + flagBadge(r.flagged) + "</td>";
             html += "<td>" + settledBadge(r.settled) + "</td>";
             html += "<td>" + settleButton(r.rider_id, r.settled) + "</td>";
+            html += "</tr>";
+            // Placeholder for detail row (hidden by default)
+            html += '<tr class="detail-row hidden" data-detail-for="' + escapeAttr(r.rider_id) + '">';
+            html += '<td colspan="8" class="detail-cell"><div class="detail-content">Loading...</div></td>';
             html += "</tr>";
         }
         summaryBody.innerHTML = html;
@@ -75,6 +79,12 @@
         for (var j = 0; j < buttons.length; j++) {
             buttons[j].addEventListener("click", handleSettle);
         }
+
+        // Attach row click handlers for expand
+        var summaryRows = summaryBody.querySelectorAll(".summary-row");
+        for (var k = 0; k < summaryRows.length; k++) {
+            summaryRows[k].addEventListener("click", handleRowClick);
+        }
     }
 
     function renderEmpty(message) {
@@ -82,7 +92,152 @@
             escapeHtml(message) + "</td></tr>";
     }
 
+    // ─── Expand Row Detail ───────────────────────────────────────
+
+    async function handleRowClick(e) {
+        // Don't expand if clicking on a button
+        if (e.target.closest(".btn-settle")) return;
+
+        var row = e.currentTarget;
+        var riderId = row.getAttribute("data-rider");
+        var detailRow = summaryBody.querySelector('[data-detail-for="' + riderId + '"]');
+
+        if (!detailRow) return;
+
+        // Toggle visibility
+        if (detailRow.classList.contains("hidden")) {
+            detailRow.classList.remove("hidden");
+            row.classList.add("expanded");
+            row.querySelector(".expand-icon").innerHTML = "&#9660;";
+            // Load detail if not already loaded
+            if (detailRow.querySelector(".detail-content").textContent === "Loading...") {
+                await loadRiderDetail(riderId, detailRow);
+            }
+        } else {
+            detailRow.classList.add("hidden");
+            row.classList.remove("expanded");
+            row.querySelector(".expand-icon").innerHTML = "&#9654;";
+        }
+    }
+
+    async function loadRiderDetail(riderId, detailRow) {
+        var date = datePicker.value;
+        var contentDiv = detailRow.querySelector(".detail-content");
+
+        try {
+            var res = await fetch("/cod/summary/" + encodeURIComponent(riderId) + "?date=" + encodeURIComponent(date));
+            if (!res.ok) {
+                var err = await res.json().catch(function () { return {}; });
+                throw new Error(err.detail || "Error " + res.status);
+            }
+            var parcels = await res.json();
+            contentDiv.innerHTML = renderDetailTable(parcels);
+        } catch (err) {
+            contentDiv.innerHTML = '<p class="detail-error">Failed to load: ' + escapeHtml(err.message) + '</p>';
+        }
+    }
+
+    function renderDetailTable(parcels) {
+        if (!parcels || parcels.length === 0) {
+            return '<p class="detail-empty">No parcels found</p>';
+        }
+
+        var html = '<table class="detail-table">';
+        html += "<thead><tr>";
+        html += "<th>Parcel ID</th>";
+        html += "<th>Merchant</th>";
+        html += "<th>Recipient</th>";
+        html += "<th>District</th>";
+        html += '<th class="num">COD (THB)</th>';
+        html += '<th class="num">Recorded (THB)</th>';
+        html += '<th class="num">Variance</th>';
+        html += "<th>Status</th>";
+        html += "<th>Delivered At</th>";
+        html += "<th>Delivery Status</th>";
+        html += "</tr></thead><tbody>";
+
+        for (var i = 0; i < parcels.length; i++) {
+            var p = parcels[i];
+            var pClass = !p.collected ? "missing-collection" : (p.variance_thb !== 0 ? "has-variance" : "");
+            html += '<tr class="' + pClass + '">';
+            html += "<td><code>" + escapeHtml(p.parcel_id) + "</code></td>";
+            html += "<td>" + escapeHtml(p.merchant_id) + "</td>";
+            html += "<td>" + escapeHtml(p.recipient_name || "—") + "</td>";
+            html += "<td>" + escapeHtml(p.district || "—") + "</td>";
+            html += '<td class="num">' + formatThb(p.cod_amount_thb) + "</td>";
+            html += '<td class="num">' + formatThb(p.recorded_thb) + "</td>";
+            html += '<td class="num variance">' + formatVariance(p.variance_thb) + "</td>";
+            html += "<td>" + collectedBadge(p.collected, p.variance_thb) + "</td>";
+            html += "<td>" + formatDateTime(p.delivered_at) + "</td>";
+            html += "<td>" + renderStatusTimeline(p.history) + "</td>";
+            html += "</tr>";
+        }
+
+        html += "</tbody></table>";
+        return html;
+    }
+
+    function renderStatusTimeline(history) {
+        if (!history || history.length === 0) return "—";
+
+        var html = '<div class="status-timeline">';
+        for (var i = 0; i < history.length; i++) {
+            var h = history[i];
+            var isLast = (i === history.length - 1);
+            var statusClass = "status-step";
+            if (isLast) statusClass += " status-current";
+            if (h.status === "DELIVERED") statusClass += " status-delivered";
+            else if (h.status === "FAILED_DELIVERY") statusClass += " status-failed";
+
+            html += '<span class="' + statusClass + '" title="' + formatDateTime(h.at) + '">';
+            html += statusIcon(h.status) + " " + shortStatus(h.status);
+            html += '</span>';
+            if (!isLast) html += '<span class="status-arrow">→</span>';
+        }
+        html += '</div>';
+        return html;
+    }
+
+    function statusIcon(status) {
+        switch (status) {
+            case "CREATED": return "📦";
+            case "PICKED_UP": return "🏍️";
+            case "OUT_FOR_DELIVERY": return "🚚";
+            case "DELIVERED": return "✅";
+            case "FAILED_DELIVERY": return "❌";
+            case "RETURNED": return "↩️";
+            case "CANCELLED": return "🚫";
+            default: return "•";
+        }
+    }
+
+    function shortStatus(status) {
+        switch (status) {
+            case "CREATED": return "Created";
+            case "PICKED_UP": return "Picked";
+            case "OUT_FOR_DELIVERY": return "OFD";
+            case "DELIVERED": return "Delivered";
+            case "FAILED_DELIVERY": return "Failed";
+            case "RETURNED": return "Returned";
+            case "CANCELLED": return "Cancelled";
+            default: return status;
+        }
+    }
+
+    function formatDateTime(isoStr) {
+        if (!isoStr) return "—";
+        // Convert UTC 'Z' string to BKK display
+        var d = new Date(isoStr.replace("Z", "+00:00"));
+        var bkk = new Date(d.getTime() + 7 * 60 * 60 * 1000);
+        var hh = String(bkk.getUTCHours()).padStart(2, "0");
+        var mm = String(bkk.getUTCMinutes()).padStart(2, "0");
+        return hh + ":" + mm + " BKK";
+    }
+
+    // ─── Settle Handler ──────────────────────────────────────────
+
     async function handleSettle(e) {
+        e.stopPropagation(); // prevent row expand
         var btn = e.currentTarget;
         var riderId = btn.getAttribute("data-rider");
         var date = datePicker.value;
@@ -115,7 +270,7 @@
         }
     }
 
-    // Helpers
+    // ─── Helpers ─────────────────────────────────────────────────
 
     function formatThb(value) {
         if (value == null) return "—";
@@ -133,6 +288,16 @@
     function flagBadge(flagged) {
         if (flagged) {
             return '<span class="badge-flagged">FLAGGED</span>';
+        }
+        return '<span class="badge-ok">OK</span>';
+    }
+
+    function collectedBadge(collected, variance) {
+        if (!collected) {
+            return '<span class="badge-flagged">NOT RECORDED</span>';
+        }
+        if (variance !== 0) {
+            return '<span class="badge-warning">SHORT</span>';
         }
         return '<span class="badge-ok">OK</span>';
     }
@@ -159,13 +324,14 @@
     }
 
     function escapeHtml(str) {
+        if (str == null) return "";
         var div = document.createElement("div");
-        div.appendChild(document.createTextNode(str));
+        div.appendChild(document.createTextNode(String(str)));
         return div.innerHTML;
     }
 
     function escapeAttr(str) {
-        return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;")
+        return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;")
             .replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 })();

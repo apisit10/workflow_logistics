@@ -12,8 +12,6 @@
             color: #1a1a2e;
             background: #f8f9fa;
         }
-
-        /* Slide system */
         .slide {
             min-height: 100vh;
             padding: 4rem 6rem;
@@ -25,7 +23,6 @@
         }
         .slide:nth-child(odd) { background: #fff; }
         .slide:nth-child(even) { background: #f8fafc; }
-
         .slide-number {
             position: absolute;
             top: 2rem;
@@ -34,22 +31,17 @@
             color: #9ca3af;
             font-weight: 600;
         }
-
         h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 1rem; color: #1e3a5f; }
         h2 { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; color: #1e3a5f; }
         h3 { font-size: 1.4rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: #374151; }
         p { margin-bottom: 1rem; font-size: 1.1rem; }
         .subtitle { color: #6b7280; font-size: 1.2rem; margin-bottom: 2rem; }
-
-        /* Tables */
         table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
         th { background: #1e3a5f; color: #fff; padding: 0.75rem 1rem; text-align: left; }
         td { padding: 0.65rem 1rem; border-bottom: 1px solid #e5e7eb; }
         tr:hover td { background: #f0f4f8; }
         .highlight-row { background: #fef2f2 !important; border-left: 4px solid #dc2626; }
         .success-row { background: #f0fdf4 !important; }
-
-        /* Code blocks */
         pre {
             background: #1e293b;
             color: #e2e8f0;
@@ -68,8 +60,6 @@
             color: #1e3a5f;
         }
         pre code { background: none; color: inherit; padding: 0; }
-
-        /* Cards */
         .card-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -83,14 +73,8 @@
             padding: 1.5rem;
             box-shadow: 0 2px 6px rgba(0,0,0,0.04);
         }
-        .card h4 {
-            font-size: 1.1rem;
-            color: #1e3a5f;
-            margin-bottom: 0.5rem;
-        }
+        .card h4 { font-size: 1.1rem; color: #1e3a5f; margin-bottom: 0.5rem; }
         .card p { font-size: 0.95rem; color: #4b5563; margin-bottom: 0; }
-
-        /* Badges */
         .badge {
             display: inline-block;
             padding: 0.2rem 0.6rem;
@@ -101,83 +85,51 @@
         .badge-done { background: #d1fae5; color: #065f46; }
         .badge-problem { background: #fee2e2; color: #991b1b; }
         .badge-solution { background: #dbeafe; color: #1e40af; }
-
-        /* Before/After */
+        .badge-warning { background: #fef3c7; color: #92400e; }
         .compare {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 2rem;
             margin: 1.5rem 0;
         }
-        .compare-box {
-            border-radius: 10px;
-            padding: 1.5rem;
-        }
-        .compare-before {
-            background: #fef2f2;
-            border: 2px solid #fca5a5;
-        }
-        .compare-after {
-            background: #f0fdf4;
-            border: 2px solid #86efac;
-        }
-        .compare-box h4 {
-            font-size: 1rem;
-            margin-bottom: 0.75rem;
-        }
+        .compare-box { border-radius: 10px; padding: 1.5rem; }
+        .compare-before { background: #fef2f2; border: 2px solid #fca5a5; }
+        .compare-after { background: #f0fdf4; border: 2px solid #86efac; }
+        .compare-box h4 { font-size: 1rem; margin-bottom: 0.75rem; }
         .compare-before h4 { color: #991b1b; }
         .compare-after h4 { color: #065f46; }
-
-        /* Lists */
         ul, ol { margin: 0.75rem 0 0.75rem 1.5rem; }
         li { margin-bottom: 0.4rem; font-size: 1.05rem; }
-
-        /* Stats */
-        .stats {
-            display: flex;
-            gap: 2rem;
-            flex-wrap: wrap;
-            margin: 1.5rem 0;
-        }
-        .stat {
-            text-align: center;
-            min-width: 120px;
-        }
-        .stat-value {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: #1e3a5f;
-        }
-        .stat-label {
-            font-size: 0.9rem;
-            color: #6b7280;
-        }
-
-        /* Flow diagram */
-        .flow {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin: 1rem 0;
-            font-size: 1rem;
-        }
-        .flow-step {
-            background: #dbeafe;
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-weight: 600;
-            color: #1e40af;
-        }
+        .stats { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1.5rem 0; }
+        .stat { text-align: center; min-width: 120px; }
+        .stat-value { font-size: 2.5rem; font-weight: 800; color: #1e3a5f; }
+        .stat-label { font-size: 0.9rem; color: #6b7280; }
+        .flow { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; font-size: 1rem; }
+        .flow-step { background: #dbeafe; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; color: #1e40af; }
         .flow-arrow { color: #9ca3af; font-size: 1.5rem; }
-
-        /* Print */
+        .status-icon { font-size: 1.5rem; margin-right: 0.3rem; }
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .status-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 1rem;
+            border-radius: 8px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+        }
+        .status-card .icon { font-size: 1.8rem; flex-shrink: 0; }
+        .status-card .info h5 { font-size: 0.95rem; margin-bottom: 0.2rem; color: #1e3a5f; }
+        .status-card .info p { font-size: 0.85rem; color: #6b7280; margin: 0; }
         @media print {
             .slide { min-height: auto; padding: 2rem; page-break-after: always; }
             body { font-size: 12pt; }
         }
-
-        /* Responsive */
         @media (max-width: 768px) {
             .slide { padding: 2rem 1.5rem; }
             h1 { font-size: 2rem; }
@@ -188,9 +140,7 @@
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <!-- SLIDE 1: Title -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <section class="slide" style="background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%); color: #fff; text-align: center;">
     <div>
         <h1 style="color: #fff; font-size: 3.2rem;">ParcelTrack</h1>
@@ -202,14 +152,11 @@
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 2: Problem Statement -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 2: Problems -->
 <section class="slide">
     <span class="slide-number">2</span>
     <h2>ปัญหาที่พบ (Problems)</h2>
     <p class="subtitle">ระบบ ParcelTrack เดิมมี 3 ปัญหาหลักที่ต้องแก้</p>
-
     <div class="card-grid">
         <div class="card" style="border-left: 4px solid #dc2626;">
             <h4>1. Merchant Polling (~20 req/s)</h4>
@@ -224,24 +171,20 @@
             <p>Developer คนเดิมลาออก ไม่มี docs เหลือ ต้อง Reverse Engineer จาก code ก่อนเริ่มทำงาน</p>
         </div>
     </div>
-
     <h3>Code Issues ที่พบจาก Reverse Engineering</h3>
     <ul>
-        <li><span class="badge badge-problem">BUG</span> เก็บเงินเป็น <code>Float</code> — precision error (5.60 × 100 = 559.99...)</li>
+        <li><span class="badge badge-problem">BUG</span> เก็บเงินเป็น <code>Float</code> — precision error (5.60 x 100 = 559.99...)</li>
         <li><span class="badge badge-problem">BUG</span> Parcel ID ใช้ <code>count(*) + 1</code> — race condition ถ้ามี concurrent requests</li>
         <li><span class="badge badge-problem">DEBT</span> ใช้ <code>datetime.utcnow()</code> ที่ deprecated + ไม่มี timezone awareness</li>
-        <li><span class="badge badge-problem">DEBT</span> ไม่มี status validation — ใส่ "BANANA" ได้</li>
+        <li><span class="badge badge-problem">DEBT</span> ไม่มี status validation — ใส่ค่าอะไรก็ได้</li>
     </ul>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <!-- SLIDE 3: Solution Overview -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <section class="slide">
     <span class="slide-number">3</span>
     <h2>Solution Overview</h2>
     <p class="subtitle">เพิ่ม 3 features ใหม่โดยไม่แก้ API เดิม</p>
-
     <div class="card-grid">
         <div class="card" style="border-left: 4px solid #10b981;">
             <h4>1. Merchant Webhooks</h4>
@@ -253,85 +196,48 @@
         </div>
         <div class="card" style="border-left: 4px solid #10b981;">
             <h4>3. Finance Screen</h4>
-            <p>หน้าเว็บ 1 หน้า เลือกวัน → เห็น table ทุก rider → flagged rows เด่นชัด → กด Settle เมื่อนับเงินครบ</p>
+            <p>หน้าเว็บ 1 หน้า — เลือกวัน → เห็น table ทุก rider → คลิกดูรายละเอียด parcel → กด Settle เมื่อนับเงินครบ</p>
         </div>
     </div>
-
-    <h3>Architecture</h3>
+    <h3>Architecture Flow</h3>
     <div class="flow">
         <span class="flow-step">Merchant</span>
         <span class="flow-arrow">→</span>
-        <span class="flow-step">POST /webhooks/subscriptions</span>
+        <span class="flow-step">Register Webhook</span>
         <span class="flow-arrow">→</span>
         <span class="flow-step">Status Update</span>
         <span class="flow-arrow">→</span>
-        <span class="flow-step">BackgroundTask: Dispatch</span>
-        <span class="flow-arrow">→</span>
         <span class="flow-step">HMAC Sign + POST</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Merchant Server</span>
     </div>
     <div class="flow">
         <span class="flow-step">Finance Staff</span>
         <span class="flow-arrow">→</span>
-        <span class="flow-step">GET /finance</span>
+        <span class="flow-step">/finance</span>
         <span class="flow-arrow">→</span>
         <span class="flow-step">Pick Date</span>
         <span class="flow-arrow">→</span>
-        <span class="flow-step">GET /cod/summary</span>
+        <span class="flow-step">View Summary</span>
         <span class="flow-arrow">→</span>
-        <span class="flow-step">Settle</span>
+        <span class="flow-step">Drill-down + Settle</span>
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <!-- SLIDE 4: Work Assignment -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <section class="slide">
     <span class="slide-number">4</span>
     <h2>การแบ่งงาน (Work Assignment)</h2>
     <p class="subtitle">4 developers ทำงานขนาน — merge ตามลำดับ A → C → B → D</p>
-
     <table>
-        <thead>
-            <tr>
-                <th>Dev</th>
-                <th>Unit</th>
-                <th>Scope</th>
-                <th>Files</th>
-                <th>เริ่มทันที?</th>
-            </tr>
-        </thead>
+        <thead><tr><th>Dev</th><th>Unit</th><th>Scope</th><th>Files</th><th>เริ่มทันที?</th></tr></thead>
         <tbody>
-            <tr>
-                <td><strong>Dev A</strong></td>
-                <td>Webhooks Core</td>
-                <td>Registration, HMAC dispatch, retry</td>
-                <td>db.py, webhooks.py, main.py</td>
-                <td>✅</td>
-            </tr>
-            <tr>
-                <td><strong>Dev B</strong></td>
-                <td>Delivery Log + Tests</td>
-                <td>Query endpoint, 18 integration tests</td>
-                <td>webhooks.py, test_webhooks.py</td>
-                <td>⏳ รอ A</td>
-            </tr>
-            <tr>
-                <td><strong>Dev C</strong></td>
-                <td>COD Reconciliation</td>
-                <td>Summary API, settle, cutoff logic</td>
-                <td>db.py, cod.py, main.py</td>
-                <td>✅</td>
-            </tr>
-            <tr>
-                <td><strong>Dev D</strong></td>
-                <td>Finance Screen</td>
-                <td>HTML + JS + CSS, serve by FastAPI</td>
-                <td>finance.py, static/*</td>
-                <td>✅ (UI ก่อน)</td>
-            </tr>
+            <tr><td><strong>Dev A</strong></td><td>Webhooks Core</td><td>Registration, HMAC dispatch, retry</td><td>db.py, webhooks.py, main.py</td><td>✅</td></tr>
+            <tr><td><strong>Dev B</strong></td><td>Delivery Log + Tests</td><td>Query endpoint, 18 integration tests</td><td>webhooks.py, test_webhooks.py</td><td>⏳ รอ A</td></tr>
+            <tr><td><strong>Dev C</strong></td><td>COD Reconciliation</td><td>Summary API, settle, cutoff logic</td><td>db.py, cod.py, main.py</td><td>✅</td></tr>
+            <tr><td><strong>Dev D</strong></td><td>Finance Screen</td><td>HTML + JS + CSS, serve by FastAPI</td><td>finance.py, static/*</td><td>✅ (UI ก่อน)</td></tr>
         </tbody>
     </table>
-
     <h3>Merge Strategy</h3>
     <div class="flow">
         <span class="flow-step">Dev A merges first</span>
@@ -345,13 +251,10 @@
     <p style="margin-top: 1rem; color: #6b7280;"><code>app/db.py</code> และ <code>app/main.py</code> มีหลายคนแก้ — Dev A merge ก่อน แล้วคนอื่น rebase ตาม</p>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <!-- SLIDE 5: Before / After — Webhook -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <section class="slide">
     <span class="slide-number">5</span>
     <h2>Before / After — Merchant Notification</h2>
-
     <div class="compare">
         <div class="compare-box compare-before">
             <h4>BEFORE: Polling</h4>
@@ -362,7 +265,7 @@ while True:
         process_update(resp)
     sleep(30)
 
-# 3 merchants × 4000 parcels × 2 req/min
+# 3 merchants x 4000 parcels x 2 req/min
 # = ~20 requests/second ต่อเนื่อง!</code></pre>
             <p style="color: #991b1b; font-weight: 600;">ปัญหา: Server load สูง, delay 30s, ไม่ scale</p>
         </div>
@@ -376,22 +279,19 @@ POST /webhooks/subscriptions
   "secret": "whsec_m100_7d3f9a"
 }
 
-# ระบบ push ให้ทันที พร้อม HMAC signature
-→ POST https://merchant.com/hook
-  X-Tex-Signature: sha256=a1b2c3...
-  {"event_id":"...","parcel_id":"...","status":"DELIVERED"}</code></pre>
+# ระบบ push ทันที พร้อม HMAC signature
+POST https://merchant.com/hook
+X-Tex-Signature: sha256=a1b2c3...
+{"event_id":"...","parcel_id":"...","status":"DELIVERED"}</code></pre>
             <p style="color: #065f46; font-weight: 600;">ผลลัพธ์: Real-time, secure, retry 5 ครั้ง</p>
         </div>
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <!-- SLIDE 6: Before / After — COD -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <section class="slide">
     <span class="slide-number">6</span>
     <h2>Before / After — COD Reconciliation</h2>
-
     <div class="compare">
         <div class="compare-box compare-before">
             <h4>BEFORE: Paper-based (สัปดาห์)</h4>
@@ -408,24 +308,129 @@ POST /webhooks/subscriptions
             <h4>AFTER: Real-time Summary (วันเดียวกัน)</h4>
             <pre><code>GET /cod/summary?date=2026-09-15
 
-→ R-005: 8 parcels, 6,090 THB, variance 0 ✓
-→ R-009: 6 parcels, 3,254 THB, variance 0 ✓
-→ R-017: 5 parcels, 1,829 THB, variance -120 ⚠️ FLAG
-→ R-023: 4 parcels, 2,855 THB, variance -1,200 ⚠️ FLAG
-→ R-031: 5 parcels, 3,260 THB, variance 0 ✓</code></pre>
+R-005: 8 parcels, 6,090 THB, variance 0      OK
+R-009: 6 parcels, 3,254 THB, variance 0      OK
+R-017: 5 parcels, 1,829 THB, variance -120   FLAGGED
+R-023: 4 parcels, 2,855 THB, variance -1,200 FLAGGED
+R-031: 5 parcels, 3,260 THB, variance 0      OK</code></pre>
             <p style="color: #065f46; font-weight: 600; margin-top: 1rem;">ผล: เห็น variance ทันทีภายใน 20:30 วันเดียวกัน</p>
         </div>
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 7: Settlement Day Logic -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 7: Status อธิบาย -->
 <section class="slide">
     <span class="slide-number">7</span>
+    <h2>Delivery Status — ความหมายแต่ละสถานะ</h2>
+    <p class="subtitle">สถานะพัสดุทั้งหมดที่แสดงในหน้า Finance (Delivery Status column)</p>
+
+    <div class="status-grid">
+        <div class="status-card">
+            <div class="icon">📦</div>
+            <div class="info">
+                <h5>CREATED</h5>
+                <p>Merchant สร้าง parcel ในระบบแล้ว รอ rider มารับ</p>
+            </div>
+        </div>
+        <div class="status-card">
+            <div class="icon">🏍️</div>
+            <div class="info">
+                <h5>PICKED_UP</h5>
+                <p>Rider รับพัสดุจาก merchant แล้ว กำลังรวบรวมเพื่อออกส่ง</p>
+            </div>
+        </div>
+        <div class="status-card">
+            <div class="icon">🚚</div>
+            <div class="info">
+                <h5>OUT_FOR_DELIVERY</h5>
+                <p>Rider ออกจาก hub กำลังเดินทางไปหาผู้รับ</p>
+            </div>
+        </div>
+        <div class="status-card" style="border-color: #10b981;">
+            <div class="icon">✅</div>
+            <div class="info">
+                <h5>DELIVERED</h5>
+                <p>ส่งสำเร็จ ผู้รับเซ็นรับแล้ว — ถ้าเป็น COD rider ต้องเก็บเงิน ณ จุดนี้</p>
+            </div>
+        </div>
+        <div class="status-card" style="border-color: #dc2626;">
+            <div class="icon">❌</div>
+            <div class="info">
+                <h5>FAILED_DELIVERY</h5>
+                <p>ส่งไม่สำเร็จ (ผู้รับไม่อยู่, ที่อยู่ผิด, ปฏิเสธรับ) — ต้อง retry หรือ return</p>
+            </div>
+        </div>
+        <div class="status-card">
+            <div class="icon">↩️</div>
+            <div class="info">
+                <h5>RETURNED</h5>
+                <p>พัสดุถูกส่งกลับ merchant แล้ว (หลัง failed delivery)</p>
+            </div>
+        </div>
+        <div class="status-card">
+            <div class="icon">🚫</div>
+            <div class="info">
+                <h5>CANCELLED</h5>
+                <p>ยกเลิก — merchant หรือผู้รับยกเลิกก่อนส่ง</p>
+            </div>
+        </div>
+    </div>
+
+    <h3>Status Flow (Happy Path)</h3>
+    <div class="flow" style="font-size: 1.1rem;">
+        <span class="flow-step">📦 Created</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">🏍️ Picked Up</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">🚚 Out for Delivery</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step" style="background: #d1fae5; color: #065f46;">✅ Delivered</span>
+    </div>
+    <p style="color: #6b7280; margin-top: 0.5rem;">หน้า Finance แสดง timeline ของแต่ละ parcel — คลิก rider เพื่อดูรายละเอียด</p>
+</section>
+
+<!-- SLIDE 8: Finance Screen Status Badges -->
+<section class="slide">
+    <span class="slide-number">8</span>
+    <h2>Finance Screen — Badges & Indicators</h2>
+    <p class="subtitle">อธิบาย badges ที่แสดงในหน้า Finance</p>
+
+    <h3>Summary Table (ระดับ Rider)</h3>
+    <table>
+        <thead><tr><th>Badge</th><th>สี</th><th>ความหมาย</th><th>เงื่อนไข</th></tr></thead>
+        <tbody>
+            <tr class="success-row"><td><strong>OK</strong></td><td>เขียว</td><td>Rider เก็บเงินครบ ไม่มีปัญหา</td><td>variance ≤ 50 THB และ ไม่มี missing</td></tr>
+            <tr class="highlight-row"><td><strong>FLAGGED</strong></td><td>แดง</td><td>Rider มีปัญหา ต้องตรวจสอบ</td><td>|variance| > 50 THB หรือ missing > 0</td></tr>
+            <tr class="success-row"><td><strong>Settled</strong></td><td>เขียว</td><td>Finance นับเงินเรียบร้อยแล้ว</td><td>กด Settle แล้ว</td></tr>
+            <tr><td><strong>Pending</strong></td><td>เหลือง</td><td>ยังไม่ได้นับเงิน</td><td>ยังไม่กด Settle</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Detail Table (ระดับ Parcel — คลิก rider เพื่อดู)</h3>
+    <table>
+        <thead><tr><th>Badge</th><th>สี</th><th>ความหมาย</th><th>เงื่อนไข</th></tr></thead>
+        <tbody>
+            <tr class="success-row"><td><strong>OK</strong></td><td>เขียว</td><td>เก็บเงินตรงกับยอดที่ต้องเก็บ</td><td>มี record + variance = 0</td></tr>
+            <tr><td><strong>SHORT</strong></td><td>เหลือง</td><td>เก็บเงินได้ แต่ไม่ครบ</td><td>มี record + variance ≠ 0</td></tr>
+            <tr class="highlight-row"><td><strong>NOT RECORDED</strong></td><td>แดง</td><td>ไม่มีบันทึกการเก็บเงินเลย</td><td>ไม่มี record ใน cod_collections</td></tr>
+        </tbody>
+    </table>
+
+    <h3>ตัวอย่างหน้าจอ (Drill-down)</h3>
+    <pre><code>Rider R-023 | Date 2026-09-15 | FLAGGED (variance -1,200 THB, 1 missing)
+─────────────────────────────────────────────────────────────────────────
+Parcel ID         | COD    | Recorded | Variance | Status       | Delivery Status
+TEX-2026-004018   | 1,200  | 0        | -1,200   | NOT RECORDED | 📦→🏍️→🚚→✅
+TEX-2026-004019   | 780    | 780      | 0        | OK           | 📦→🏍️→🚚→✅
+TEX-2026-004020   | 780    | 780      | 0        | OK           | 📦→🏍️→🚚→✅
+TEX-2026-004021   | 95     | 95       | 0        | OK           | 📦→🏍️→🚚→✅</code></pre>
+</section>
+
+<!-- SLIDE 9: Settlement Day Logic -->
+<section class="slide">
+    <span class="slide-number">9</span>
     <h2>Settlement Day — 20:00 Bangkok Cutoff</h2>
     <p class="subtitle">กฎสำคัญ: "วันปิดยอด" ไม่ใช่วันปฏิทิน แต่ตัดที่ 20:00 BKK</p>
-
     <div class="compare">
         <div class="compare-box" style="border: 2px solid #60a5fa; background: #eff6ff;">
             <h4 style="color: #1e40af;">Settlement Day 2026-09-15</h4>
@@ -437,13 +442,12 @@ POST /webhooks/subscriptions
             <h4 style="color: #1e40af;">พิสูจน์ด้วย Data</h4>
             <table style="font-size: 0.85rem;">
                 <tr><th>Parcel</th><th>Delivered At (BKK)</th><th>Settlement Day</th></tr>
-                <tr><td>TEX-2026-004028</td><td>15 ก.ย. 19:52</td><td>15 ก.ย. ✓</td></tr>
-                <tr class="highlight-row"><td>TEX-2026-004029</td><td>15 ก.ย. <strong>20:00:00</strong></td><td><strong>16 ก.ย.</strong> (ตรง cutoff → วันถัดไป)</td></tr>
-                <tr><td>TEX-2026-004030</td><td>15 ก.ย. 21:15</td><td>16 ก.ย. ✓</td></tr>
+                <tr><td>TEX-2026-004028</td><td>15 ก.ย. 19:52</td><td>15 ก.ย.</td></tr>
+                <tr class="highlight-row"><td>TEX-2026-004029</td><td>15 ก.ย. <strong>20:00:00</strong></td><td><strong>16 ก.ย.</strong> (ตรง cutoff)</td></tr>
+                <tr><td>TEX-2026-004030</td><td>15 ก.ย. 21:15</td><td>16 ก.ย.</td></tr>
             </table>
         </div>
     </div>
-
     <h3>Implementation</h3>
     <pre><code>def _settlement_boundaries(date_str: str) -> tuple[str, str]:
     """Settlement Day D: D-1 13:00 UTC (inclusive) → D 13:00 UTC (exclusive)"""
@@ -453,37 +457,27 @@ POST /webhooks/subscriptions
     return start, end  # 20:00 BKK = 13:00 UTC</code></pre>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 8: Webhook Technical -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 10: Webhook Technical -->
 <section class="slide">
-    <span class="slide-number">8</span>
+    <span class="slide-number">10</span>
     <h2>Webhook System — Technical Design</h2>
-
     <h3>HMAC-SHA256 Signing (GitHub-style)</h3>
     <pre><code>def compute_signature(payload_bytes: bytes, secret: str) -> str:
     sig = hmac.new(secret.encode(), payload_bytes, hashlib.sha256).hexdigest()
     return f"sha256={sig}"
 
-# Payload: JSON canonical form (sorted keys, no spaces)
-payload = json.dumps(event, separators=(",",":"), sort_keys=True)
-
-# Header sent: X-Tex-Signature: sha256=a1b2c3d4e5...</code></pre>
-
+# Header: X-Tex-Signature: sha256=a1b2c3d4e5...</code></pre>
     <h3>Exponential Backoff Retry</h3>
     <table>
-        <thead>
-            <tr><th>Attempt</th><th>Delay</th><th>ถ้าสำเร็จ</th><th>ถ้าล้มเหลว</th></tr>
-        </thead>
+        <thead><tr><th>Attempt</th><th>Delay</th><th>สำเร็จ</th><th>ล้มเหลว</th></tr></thead>
         <tbody>
-            <tr><td>1</td><td>0s</td><td>state = delivered</td><td>state = retrying</td></tr>
+            <tr><td>1</td><td>0s (ทันที)</td><td>state = delivered</td><td>state = retrying</td></tr>
             <tr><td>2</td><td>10s</td><td>state = delivered</td><td>state = retrying</td></tr>
             <tr><td>3</td><td>30s</td><td>state = delivered</td><td>state = retrying</td></tr>
             <tr><td>4</td><td>90s</td><td>state = delivered</td><td>state = retrying</td></tr>
             <tr class="highlight-row"><td>5</td><td>270s</td><td>state = delivered</td><td>state = <strong>failed</strong></td></tr>
         </tbody>
     </table>
-
     <h3>State Machine</h3>
     <div class="flow">
         <span class="flow-step">pending</span>
@@ -492,220 +486,169 @@ payload = json.dumps(event, separators=(",",":"), sort_keys=True)
         <span class="flow-arrow">→</span>
         <span class="flow-step" style="background: #d1fae5; color: #065f46;">delivered</span>
     </div>
-    <div class="flow" style="margin-top: 0.5rem;">
-        <span style="width: 180px; display: inline-block;"></span>
+    <div class="flow" style="margin-top: 0.5rem; padding-left: 8rem;">
         <span class="flow-arrow">↓ fail</span>
-    </div>
-    <div class="flow">
-        <span style="width: 80px; display: inline-block;"></span>
         <span class="flow-step" style="background: #fef3c7; color: #92400e;">retrying</span>
-        <span class="flow-arrow">→ (5 ครั้ง) →</span>
+        <span class="flow-arrow">→ (5x) →</span>
         <span class="flow-step" style="background: #fee2e2; color: #991b1b;">failed</span>
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 9: Finance Screen -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<section class="slide">
-    <span class="slide-number">9</span>
-    <h2>Finance Reconciliation Screen</h2>
-    <p class="subtitle">Plain HTML + Vanilla JS + CSS — ไม่มี CDN, ทำงานได้ offline</p>
-
-    <h3>Design Decisions</h3>
-    <table>
-        <thead><tr><th>ตัดสินใจ</th><th>เลือก</th><th>เหตุผล</th></tr></thead>
-        <tbody>
-            <tr><td>Framework</td><td>ไม่ใช้ (Vanilla JS)</td><td>Demo venue อาจไม่มี Wi-Fi, ห้ามดึง CDN</td></tr>
-            <tr><td>Build step</td><td>ไม่มี</td><td>2 วันไม่พอ setup build pipeline</td></tr>
-            <tr><td>Serve method</td><td>FastAPI StaticFiles</td><td>Server เดียว ไม่แยก frontend</td></tr>
-            <tr><td>Flagged rows</td><td>Red border + red background</td><td>ต้องเห็นทันที ไม่ต้องหา</td></tr>
-            <tr><td>Settle button</td><td>Update row ไม่ reload</td><td>Finance กด settle ทีละ rider</td></tr>
-        </tbody>
-    </table>
-
-    <h3>Features</h3>
-    <ul>
-        <li>Date picker (default: วันนี้) → กด Load → fetch <code>/cod/summary?date=</code></li>
-        <li>Table: Rider, Parcels, Expected, Recorded, Variance, Flagged, Settled, Action</li>
-        <li>Flagged rows: สีแดง + border ซ้าย เห็นปุ๊บรู้เลย</li>
-        <li>Settle button: POST <code>/cod/settle</code> → badge เปลี่ยนเป็น "Settled" ไม่ reload</li>
-        <li>Responsive + Print-friendly (finance พิมพ์ออกมา)</li>
-    </ul>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 10: Testing -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<section class="slide">
-    <span class="slide-number">10</span>
-    <h2>Testing Strategy</h2>
-
-    <div class="stats">
-        <div class="stat">
-            <div class="stat-value">50</div>
-            <div class="stat-label">Automated Tests</div>
-        </div>
-        <div class="stat">
-            <div class="stat-value">45</div>
-            <div class="stat-label">System Checks</div>
-        </div>
-        <div class="stat">
-            <div class="stat-value">434</div>
-            <div class="stat-label">Test Parcels</div>
-        </div>
-        <div class="stat">
-            <div class="stat-value">0</div>
-            <div class="stat-label">Failures</div>
-        </div>
-    </div>
-
-    <h3>Test Files</h3>
-    <table>
-        <thead><tr><th>File</th><th>Tests</th><th>Covers</th></tr></thead>
-        <tbody>
-            <tr><td><code>test_parcels.py</code></td><td>3</td><td>Original API (ห้ามแก้!) — backward compat guard</td></tr>
-            <tr><td><code>test_webhooks.py</code></td><td>18</td><td>Subscription CRUD, HMAC, dispatch, retry, delivery log</td></tr>
-            <tr><td><code>test_integration.py</code></td><td>29</td><td>Cross-cutting: webhooks + COD + finance + compat</td></tr>
-        </tbody>
-    </table>
-
-    <h3>Full System Test (1 command)</h3>
-    <pre><code>$ python run_system_test.py
-  ✓ Seed data (434 parcels)
-  ✓ pytest (50 passed)
-  ✓ Parcel API endpoints
-  ✓ Webhook subscription + HMAC
-  ✓ COD summary matches expected-cod-summary.csv
-  ✓ Settlement cutoff proof (Sep 16 = 3 riders)
-  ✓ Finance page (no CDN, flagged styling)
-  ═══════════════════════════════════════
-  ALL 45 CHECKS PASSED ✓</code></pre>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 11: Backward Compatibility -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 11: Finance Screen Features -->
 <section class="slide">
     <span class="slide-number">11</span>
-    <h2>Backward Compatibility</h2>
-    <p class="subtitle">"Existing endpoints and response shapes must not change" — ไม่เปลี่ยนแม้แต่ field เดียว</p>
+    <h2>Finance Screen — Features</h2>
+    <p class="subtitle">Plain HTML + Vanilla JS + CSS — ไม่มี CDN, ทำงานได้ offline</p>
+    <div class="card-grid">
+        <div class="card">
+            <h4>Date Picker + Load</h4>
+            <p>เลือกวันที่ → กด Load → ดึงข้อมูลจาก API แสดง summary table</p>
+        </div>
+        <div class="card">
+            <h4>Flagged Highlight</h4>
+            <p>Rider ที่มีปัญหาจะเห็นเป็น row สีแดง + border ซ้าย ทันทีไม่ต้องหา</p>
+        </div>
+        <div class="card">
+            <h4>Drill-down Detail</h4>
+            <p>คลิก rider → แถวขยายแสดง parcels ทุกตัว: ID, merchant, ยอดเงิน, variance, status, delivery timeline</p>
+        </div>
+        <div class="card">
+            <h4>Settle Button</h4>
+            <p>กด Settle → badge เปลี่ยนเป็น "Settled" ทันทีไม่ reload หน้า (idempotent)</p>
+        </div>
+        <div class="card">
+            <h4>Delivery Timeline</h4>
+            <p>แสดง status flow: 📦→🏍️→🚚→✅ พร้อมเวลาจัดส่ง + เขตที่จัดส่ง</p>
+        </div>
+        <div class="card">
+            <h4>Print-friendly</h4>
+            <p>CSS @media print — Finance พิมพ์ออกมาได้เลย (ซ่อนปุ่มที่ไม่จำเป็น)</p>
+        </div>
+    </div>
+    <h3>Design Constraints</h3>
+    <table>
+        <thead><tr><th>ข้อจำกัด</th><th>วิธีแก้</th></tr></thead>
+        <tbody>
+            <tr><td>ห้ามใช้ CDN / external resources</td><td>Vanilla JS + system fonts, serve by FastAPI</td></tr>
+            <tr><td>ต้องทำงาน offline (demo venue ไม่มี Wi-Fi)</td><td>ไม่มี network request ไปภายนอก</td></tr>
+            <tr><td>ไม่มี build step</td><td>Plain HTML/CSS/JS files serve as-is</td></tr>
+        </tbody>
+    </table>
+</section>
 
+<!-- SLIDE 12: Backward Compatibility -->
+<section class="slide">
+    <span class="slide-number">12</span>
+    <h2>Backward Compatibility</h2>
+    <p class="subtitle">"Existing endpoints and response shapes must not change"</p>
     <h3>Response ที่ต้องไม่เปลี่ยน</h3>
-    <pre><code># PUT /parcels/{id}/status
+    <pre><code># PUT /parcels/{id}/status — response shape เหมือนเดิม 100%
 # BEFORE: {"id": "TEX-2026-000001", "status": "DELIVERED"}
-# AFTER:  {"id": "TEX-2026-000001", "status": "DELIVERED"}  ← เหมือนเดิม 100%
+# AFTER:  {"id": "TEX-2026-000001", "status": "DELIVERED"}
 
 # สิ่งที่เพิ่ม (background, ไม่ affect response):
-background_tasks.add_task(dispatch_webhook, parcel_id, body.status, merchant_id)
-# ↑ fire-and-forget ไม่เปลี่ยน response shape</code></pre>
-
+background_tasks.add_task(dispatch_webhook, parcel_id, body.status, merchant_id)</code></pre>
     <h3>วิธีการันตี</h3>
     <table>
         <thead><tr><th>Mechanism</th><th>วิธี</th></tr></thead>
         <tbody>
             <tr><td>Original tests</td><td><code>test_parcels.py</code> 3 tests เดิม ห้ามแก้ ต้องผ่านตลอด</td></tr>
             <tr><td>Response shape test</td><td>Assert <code>set(keys) == {"id", "status"}</code></td></tr>
-            <tr><td>Additive only</td><td>เพิ่ม endpoints ใหม่ ไม่แก้ endpoint เก่า</td></tr>
-            <tr><td>DB migration</td><td>เพิ่ม tables ใหม่ ไม่แก้ columns เก่า</td></tr>
+            <tr><td>Additive only</td><td>เพิ่ม endpoints + tables ใหม่ ไม่แก้ของเก่า</td></tr>
+            <tr><td>DB migration</td><td>เพิ่ม 4 tables ใหม่ ไม่แก้ 3 tables เดิม</td></tr>
         </tbody>
     </table>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 12: Key Design Decisions -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 13: Design Decisions -->
 <section class="slide">
-    <span class="slide-number">12</span>
+    <span class="slide-number">13</span>
     <h2>Design Decisions</h2>
-
     <table>
         <thead><tr><th>#</th><th>คำถาม</th><th>ตัดสินใจ</th><th>เหตุผล</th></tr></thead>
         <tbody>
-            <tr><td>1</td><td>Webhook payload: full object หรือ minimal?</td><td>Minimal (5 fields)</td><td>ลด bandwidth, merchant fetch เพิ่มเองถ้าต้องการ</td></tr>
-            <tr><td>2</td><td>Queue system?</td><td>In-process BackgroundTasks</td><td>ห้ามใช้ Celery/Redis (scope 2 วัน), document Phase-2 path</td></tr>
-            <tr><td>3</td><td>Money format ใหม่?</td><td>Integer satang ใน DB, THB ใน API</td><td>Float precision bug, แต่ API ต้อง backward compat</td></tr>
-            <tr><td>4</td><td>COD cutoff lookup method?</td><td>status_history.at (DELIVERED time)</td><td>ถูกต้องกว่า updated_at เพราะ timestamp ของ event จริง</td></tr>
-            <tr><td>5</td><td>Frontend framework?</td><td>ไม่ใช้ (Vanilla)</td><td>ห้าม CDN + ไม่มี Wi-Fi ที่ demo venue</td></tr>
-            <tr><td>6</td><td>Signature format?</td><td>sha256=hex (GitHub-style)</td><td>Industry standard, receiver เข้าใจทันที</td></tr>
-            <tr><td>7</td><td>Retry schedule?</td><td>0, 10, 30, 90, 270s</td><td>5 attempts ใน ~7 นาที — reasonable window</td></tr>
+            <tr><td>1</td><td>Webhook payload: full object หรือ minimal?</td><td>Minimal (5 fields)</td><td>ลด bandwidth, merchant fetch เพิ่มเองได้</td></tr>
+            <tr><td>2</td><td>Queue system?</td><td>In-process BackgroundTasks</td><td>ห้ามใช้ Celery/Redis (scope 2 วัน)</td></tr>
+            <tr><td>3</td><td>Money format ใหม่?</td><td>Integer satang ใน DB, THB ใน API</td><td>แก้ Float precision bug</td></tr>
+            <tr><td>4</td><td>COD cutoff lookup?</td><td>status_history.at (DELIVERED event)</td><td>ถูกต้องกว่า updated_at</td></tr>
+            <tr><td>5</td><td>Frontend framework?</td><td>ไม่ใช้ (Vanilla JS)</td><td>ห้าม CDN + ไม่มี Wi-Fi</td></tr>
+            <tr><td>6</td><td>Signature format?</td><td>sha256=hex (GitHub-style)</td><td>Industry standard</td></tr>
+            <tr><td>7</td><td>Detail view?</td><td>Expand row (คลิกแตก)</td><td>ดูหลาย rider ได้พร้อมกัน + print ได้</td></tr>
         </tbody>
     </table>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 13: Project Structure -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 14: Testing -->
 <section class="slide">
-    <span class="slide-number">13</span>
-    <h2>Project Structure (After)</h2>
+    <span class="slide-number">14</span>
+    <h2>Testing Strategy</h2>
+    <div class="stats">
+        <div class="stat"><div class="stat-value">50</div><div class="stat-label">Automated Tests</div></div>
+        <div class="stat"><div class="stat-value">45</div><div class="stat-label">System Checks</div></div>
+        <div class="stat"><div class="stat-value">434</div><div class="stat-label">Test Parcels</div></div>
+        <div class="stat"><div class="stat-value">0</div><div class="stat-label">Failures</div></div>
+    </div>
+    <h3>Test Files</h3>
+    <table>
+        <thead><tr><th>File</th><th>Tests</th><th>Covers</th></tr></thead>
+        <tbody>
+            <tr><td><code>test_parcels.py</code></td><td>3</td><td>Original API — backward compat guard (ห้ามแก้!)</td></tr>
+            <tr><td><code>test_webhooks.py</code></td><td>18</td><td>Subscription CRUD, HMAC, dispatch, retry, delivery log</td></tr>
+            <tr><td><code>test_integration.py</code></td><td>29</td><td>Cross-cutting: webhooks + COD + finance + compat</td></tr>
+        </tbody>
+    </table>
+    <h3>Full System Test (1 command)</h3>
+    <pre><code>$ python run_system_test.py
 
+  ✓ Seed data (434 parcels)
+  ✓ pytest (50 passed)
+  ✓ Parcel API + Webhook + COD + Finance
+  ✓ COD summary matches expected-cod-summary.csv
+  ✓ Sep 16 = 3 riders (cutoff proof)
+  ═══════════════════════════════════════
+  ALL 45 CHECKS PASSED</code></pre>
+</section>
+
+<!-- SLIDE 15: Project Structure -->
+<section class="slide">
+    <span class="slide-number">15</span>
+    <h2>Project Structure</h2>
     <div class="compare">
         <div class="compare-box compare-before">
-            <h4>BEFORE (3 files)</h4>
+            <h4>BEFORE (3 app files)</h4>
             <pre><code>starter-code/
 ├── app/
 │   ├── __init__.py
-│   ├── db.py          ← 3 tables
-│   └── main.py        ← 6 endpoints
+│   ├── db.py        (3 tables)
+│   └── main.py      (6 endpoints)
 ├── tests/
 │   └── test_parcels.py (3 tests)
 └── requirements.txt</code></pre>
         </div>
         <div class="compare-box compare-after">
-            <h4>AFTER (13 files)</h4>
+            <h4>AFTER (14 files)</h4>
             <pre><code>starter-code/
 ├── app/
-│   ├── __init__.py
-│   ├── db.py          ← 7 tables (+4 new)
-│   ├── main.py        ← 6 endpoints + routers
-│   ├── webhooks.py    ← webhook engine
-│   ├── cod.py         ← COD reconciliation
-│   └── finance.py     ← page server
+│   ├── db.py          (7 tables)
+│   ├── main.py        (+ routers)
+│   ├── webhooks.py    (webhook engine)
+│   ├── cod.py         (COD reconciliation)
+│   └── finance.py     (page server)
 ├── static/
 │   ├── finance.html
 │   ├── finance.css
 │   └── finance.js
-├── tests/
-│   ├── test_parcels.py      (3 tests)
-│   ├── test_webhooks.py     (18 tests)
-│   ├── test_integration.py  (29 tests)
-│   └── conftest.py
+├── tests/ (50 tests)
 ├── seed_cod.py / seed_demo.py / seed_bulk.py
 └── run_system_test.py</code></pre>
         </div>
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 14: Database Schema -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 16: API Endpoints -->
 <section class="slide">
-    <span class="slide-number">14</span>
-    <h2>Database Schema</h2>
-    <p class="subtitle">Additive only — เพิ่ม 4 tables ใหม่ ไม่แก้ table เดิม</p>
-
-    <table>
-        <thead><tr><th>Table</th><th>Status</th><th>Purpose</th><th>Key Columns</th></tr></thead>
-        <tbody>
-            <tr class="success-row"><td><code>parcels</code></td><td>เดิม</td><td>ข้อมูลพัสดุ</td><td>id, merchant_id, cod_amount, status, rider_id</td></tr>
-            <tr class="success-row"><td><code>status_history</code></td><td>เดิม</td><td>ประวัติสถานะ</td><td>parcel_id, status, at</td></tr>
-            <tr class="success-row"><td><code>cod_collections</code></td><td>เดิม</td><td>เงินที่ rider เก็บ</td><td>parcel_id, rider_id, amount</td></tr>
-            <tr style="background: #dbeafe;"><td><code>webhook_subscriptions</code></td><td><span class="badge badge-done">NEW</span></td><td>ลงทะเบียน webhook</td><td>merchant_id (UNIQUE), callback_url, secret</td></tr>
-            <tr style="background: #dbeafe;"><td><code>webhook_deliveries</code></td><td><span class="badge badge-done">NEW</span></td><td>Log การส่ง webhook</td><td>event_id, state, attempts, last_http_status</td></tr>
-            <tr style="background: #dbeafe;"><td><code>cod_settlements</code></td><td><span class="badge badge-done">NEW</span></td><td>ปิดยอด rider</td><td>rider_id + date (UNIQUE)</td></tr>
-            <tr style="background: #dbeafe;"><td><code>parcel_seq</code></td><td><span class="badge badge-done">NEW</span></td><td>Atomic ID generation</td><td>seq (autoincrement)</td></tr>
-        </tbody>
-    </table>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 15: API Endpoints -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<section class="slide">
-    <span class="slide-number">15</span>
-    <h2>API Endpoints Summary</h2>
-
+    <span class="slide-number">16</span>
+    <h2>API Endpoints</h2>
     <table>
         <thead><tr><th>Method</th><th>Path</th><th>Status</th><th>Description</th></tr></thead>
         <tbody>
@@ -715,107 +658,85 @@ background_tasks.add_task(dispatch_webhook, parcel_id, body.status, merchant_id)
             <tr><td>POST</td><td>/parcels/{id}/cod</td><td>เดิม</td><td>บันทึก COD collection</td></tr>
             <tr><td>GET</td><td>/riders/{id}/parcels</td><td>เดิม</td><td>Parcels ของ rider</td></tr>
             <tr style="background: #dbeafe;"><td>POST</td><td>/webhooks/subscriptions</td><td><span class="badge badge-done">NEW</span></td><td>Register/update webhook</td></tr>
-            <tr style="background: #dbeafe;"><td>GET</td><td>/webhooks/subscriptions/{merchant_id}</td><td><span class="badge badge-done">NEW</span></td><td>ดู subscription (ไม่แสดง secret)</td></tr>
+            <tr style="background: #dbeafe;"><td>GET</td><td>/webhooks/subscriptions/{merchant_id}</td><td><span class="badge badge-done">NEW</span></td><td>ดู subscription</td></tr>
             <tr style="background: #dbeafe;"><td>GET</td><td>/webhooks/deliveries?merchant_id=</td><td><span class="badge badge-done">NEW</span></td><td>Delivery log</td></tr>
-            <tr style="background: #dbeafe;"><td>GET</td><td>/cod/summary?date=YYYY-MM-DD</td><td><span class="badge badge-done">NEW</span></td><td>สรุป COD รายวัน</td></tr>
+            <tr style="background: #dbeafe;"><td>GET</td><td>/cod/summary?date=</td><td><span class="badge badge-done">NEW</span></td><td>สรุป COD รายวัน</td></tr>
+            <tr style="background: #dbeafe;"><td>GET</td><td>/cod/summary/{rider_id}?date=</td><td><span class="badge badge-done">NEW</span></td><td>รายละเอียด parcel ของ rider</td></tr>
             <tr style="background: #dbeafe;"><td>POST</td><td>/cod/settle</td><td><span class="badge badge-done">NEW</span></td><td>Mark rider settled</td></tr>
-            <tr style="background: #dbeafe;"><td>GET</td><td>/finance</td><td><span class="badge badge-done">NEW</span></td><td>Finance page (HTML)</td></tr>
+            <tr style="background: #dbeafe;"><td>GET</td><td>/finance</td><td><span class="badge badge-done">NEW</span></td><td>Finance page</td></tr>
         </tbody>
     </table>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 16: Demo -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 17: Live Demo -->
 <section class="slide">
-    <span class="slide-number">16</span>
+    <span class="slide-number">17</span>
     <h2>Live Demo</h2>
-    <p class="subtitle">ทำตามนี้เพื่อ demo ระบบ</p>
-
-    <h3>Setup (1 ครั้ง)</h3>
+    <p class="subtitle">ขั้นตอนการ demo ระบบ</p>
+    <h3>Setup</h3>
     <pre><code>cd starter-code
 pip install -r requirements.txt
 python seed_cod.py ../sample-cod-day.csv   # original test data
-python seed_demo.py                         # Aug 18-20
-python seed_bulk.py                         # Aug 10-20 (357 parcels)
+python seed_demo.py                         # Aug demo data
+python seed_bulk.py                         # bulk (357 parcels)
 uvicorn app.main:app --reload               # start on :8000</code></pre>
-
     <h3>Demo Scenarios</h3>
     <ol>
-        <li><strong>Finance Page:</strong> เปิด <a href="http://localhost:8000/finance">http://localhost:8000/finance</a> → เลือก 2026-08-18 → เห็น 8 riders, flagged rows สีแดง → กด Settle</li>
-        <li><strong>COD Cutoff Proof:</strong> เลือก 2026-09-16 → เห็น 3 riders (proves 20:00 cutoff)</li>
-        <li><strong>Webhook:</strong> <code>python ../webhook_receiver.py</code> → register M-100 → update parcel status → receiver แสดง "sig OK"</li>
-        <li><strong>Retry:</strong> หยุด receiver → update status → delivery log shows 5 attempts → state=failed</li>
+        <li><strong>Finance Page:</strong> เปิด <code>http://localhost:8000/finance</code> → เลือก 2026-08-18 → เห็น 8 riders + flagged rows</li>
+        <li><strong>Drill-down:</strong> คลิก rider ที่ flagged → เห็น parcels ทุกตัว + delivery timeline + status</li>
+        <li><strong>Settle:</strong> กด Settle → badge เปลี่ยน ไม่ reload</li>
+        <li><strong>Cutoff Proof:</strong> เลือก 2026-09-16 → 3 riders (proves 20:00 BKK cutoff)</li>
+        <li><strong>Webhook:</strong> <code>python ../webhook_receiver.py</code> → register M-100 → update status → receiver แสดง "sig OK"</li>
+        <li><strong>Retry:</strong> หยุด receiver → update status → delivery log: 5 attempts → failed</li>
         <li><strong>System Test:</strong> <code>python run_system_test.py</code> → ALL 45 CHECKS PASSED</li>
     </ol>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 17: Challenges & Lessons -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 18: Challenges -->
 <section class="slide">
-    <span class="slide-number">17</span>
+    <span class="slide-number">18</span>
     <h2>Challenges & Lessons Learned</h2>
-
     <div class="card-grid">
         <div class="card">
             <h4>Merge Conflicts</h4>
-            <p>4 devs แก้ <code>db.py</code> + <code>main.py</code> ร่วมกัน → ต้อง plan merge order ล่วงหน้า + resolve conflicts ด้วยความเข้าใจ code ทั้งระบบ</p>
+            <p>4 devs แก้ <code>db.py</code> + <code>main.py</code> ร่วมกัน → ต้อง plan merge order + resolve conflicts ด้วยความเข้าใจ code ทั้งระบบ</p>
         </div>
         <div class="card">
             <h4>Timezone Trap</h4>
-            <p>DB เก็บ naive UTC string ("Z") แต่ business rule คือ 20:00 Bangkok → ต้อง convert ถูกต้อง ถ้าใช้ UTC calendar day จะผิด</p>
+            <p>DB เก็บ naive UTC "Z" แต่ business rule คือ 20:00 Bangkok → ต้อง convert ให้ถูก ถ้าใช้ UTC calendar day จะผิด</p>
         </div>
         <div class="card">
             <h4>Float Money</h4>
-            <p>Existing code ใช้ Float THB → ไม่แก้ (backward compat) แต่ new code ใช้ integer satang + round เมื่อ return API</p>
+            <p>Existing code ใช้ Float THB → ไม่แก้ (compat) แต่ new code ใช้ integer satang + round เมื่อ return API</p>
         </div>
         <div class="card">
             <h4>No Documentation</h4>
-            <p>ต้อง Reverse Engineer ทั้งหมดจาก code — ทำให้เข้าใจ system ก่อนเขียน code ใหม่ ป้องกัน breaking changes</p>
+            <p>ต้อง Reverse Engineer ทั้งหมดจาก code ก่อนเริ่ม — เข้าใจ system ก่อนเขียน code ใหม่</p>
         </div>
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SLIDE 18: Summary -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 19: Summary -->
 <section class="slide" style="background: linear-gradient(135deg, #065f46 0%, #10b981 100%); color: #fff;">
-    <span class="slide-number" style="color: rgba(255,255,255,0.5);">18</span>
+    <span class="slide-number" style="color: rgba(255,255,255,0.5);">19</span>
     <h2 style="color: #fff;">Summary</h2>
-
     <div class="stats" style="justify-content: center; margin: 2rem 0;">
-        <div class="stat">
-            <div class="stat-value" style="color: #fff;">11</div>
-            <div class="stat-label" style="color: rgba(255,255,255,0.8);">New Endpoints</div>
-        </div>
-        <div class="stat">
-            <div class="stat-value" style="color: #fff;">50</div>
-            <div class="stat-label" style="color: rgba(255,255,255,0.8);">Tests Passing</div>
-        </div>
-        <div class="stat">
-            <div class="stat-value" style="color: #fff;">0</div>
-            <div class="stat-label" style="color: rgba(255,255,255,0.8);">Breaking Changes</div>
-        </div>
-        <div class="stat">
-            <div class="stat-value" style="color: #fff;">100%</div>
-            <div class="stat-label" style="color: rgba(255,255,255,0.8);">Acceptance Criteria Met</div>
-        </div>
+        <div class="stat"><div class="stat-value" style="color: #fff;">12</div><div class="stat-label" style="color: rgba(255,255,255,0.8);">Endpoints</div></div>
+        <div class="stat"><div class="stat-value" style="color: #fff;">50</div><div class="stat-label" style="color: rgba(255,255,255,0.8);">Tests Passing</div></div>
+        <div class="stat"><div class="stat-value" style="color: #fff;">0</div><div class="stat-label" style="color: rgba(255,255,255,0.8);">Breaking Changes</div></div>
+        <div class="stat"><div class="stat-value" style="color: #fff;">100%</div><div class="stat-label" style="color: rgba(255,255,255,0.8);">Requirements Met</div></div>
     </div>
-
     <div style="max-width: 700px; margin: 0 auto;">
         <ul style="font-size: 1.2rem; list-style: none; padding: 0;">
             <li style="margin-bottom: 1rem;">✓ Merchants ได้ webhooks — ไม่ต้อง poll อีกต่อไป</li>
             <li style="margin-bottom: 1rem;">✓ Finance เห็น COD variance ภายใน 20:30 วันเดียวกัน</li>
+            <li style="margin-bottom: 1rem;">✓ คลิกดูรายละเอียด parcel + delivery timeline ได้ทันที</li>
             <li style="margin-bottom: 1rem;">✓ Flagged riders เห็นทันที ไม่ต้องหา</li>
             <li style="margin-bottom: 1rem;">✓ ระบบเดิมไม่กระทบ — merchant integrations ยังทำงานปกติ</li>
             <li style="margin-bottom: 1rem;">✓ ทำงานได้ offline — ไม่ต้องพึ่ง internet</li>
         </ul>
     </div>
-
-    <p style="text-align: center; margin-top: 3rem; opacity: 0.7; font-size: 1rem;">
-        Group 3 · Thunder Express · CR-2026-081
-    </p>
+    <p style="text-align: center; margin-top: 3rem; opacity: 0.7; font-size: 1rem;">Group 3 · Thunder Express · CR-2026-081</p>
 </section>
 
 </body>

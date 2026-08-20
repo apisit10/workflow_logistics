@@ -150,6 +150,100 @@ class SettleIn(BaseModel):
     date: str
 
 
+@cod_router.get("/summary/{rider_id}")
+def cod_rider_detail(rider_id: str, date: str):
+    """Get parcel-level COD detail for a specific rider on a settlement date."""
+    try:
+        datetime.strptime(date, "%Y-%m-%d")
+    except ValueError:
+        raise HTTPException(422, "Invalid date format. Use YYYY-MM-DD.")
+
+    start_utc, end_utc = _settlement_boundaries(date)
+
+    with engine.connect() as conn:
+        # Get delivered parcels for this rider in settlement window
+        delivered_query = (
+            sa.select(
+                parcels.c.id,
+                parcels.c.merchant_id,
+                parcels.c.recipient_name,
+                parcels.c.district,
+                parcels.c.address,
+                parcels.c.cod_amount,
+                status_history.c.at.label("delivered_at"),
+            )
+            .select_from(
+                parcels.join(
+                    status_history,
+                    sa.and_(
+                        status_history.c.parcel_id == parcels.c.id,
+                        status_history.c.status == "DELIVERED",
+                    ),
+                )
+            )
+            .where(
+                parcels.c.cod_amount > 0,
+                parcels.c.rider_id == rider_id,
+                status_history.c.at >= start_utc,
+                status_history.c.at < end_utc,
+            )
+            .order_by(status_history.c.at)
+        )
+        delivered_rows = conn.execute(delivered_query).mappings().all()
+
+        if not delivered_rows:
+            return []
+
+        parcel_ids = [r["id"] for r in delivered_rows]
+
+        # Get COD collections
+        collections = conn.execute(
+            sa.select(cod_collections.c.parcel_id, cod_collections.c.amount)
+            .where(cod_collections.c.parcel_id.in_(parcel_ids))
+        ).mappings().all()
+
+        # Get status history for all parcels
+        history_rows = conn.execute(
+            sa.select(status_history.c.parcel_id, status_history.c.status, status_history.c.at)
+            .where(status_history.c.parcel_id.in_(parcel_ids))
+            .order_by(status_history.c.id)
+        ).mappings().all()
+
+    # Build collection lookup
+    collected_by_parcel: dict[str, float] = {}
+    for c in collections:
+        pid = c["parcel_id"]
+        collected_by_parcel[pid] = collected_by_parcel.get(pid, 0.0) + c["amount"]
+
+    # Build history lookup: parcel_id -> list of {status, at}
+    history_by_parcel: dict[str, list] = {}
+    for h in history_rows:
+        pid = h["parcel_id"]
+        if pid not in history_by_parcel:
+            history_by_parcel[pid] = []
+        history_by_parcel[pid].append({"status": h["status"], "at": h["at"]})
+
+    # Build response
+    result = []
+    for row in delivered_rows:
+        recorded = collected_by_parcel.get(row["id"], 0.0)
+        result.append({
+            "parcel_id": row["id"],
+            "merchant_id": row["merchant_id"],
+            "recipient_name": row["recipient_name"],
+            "district": row["district"],
+            "address": row["address"],
+            "cod_amount_thb": round(row["cod_amount"]),
+            "recorded_thb": round(recorded),
+            "variance_thb": round(recorded - row["cod_amount"]),
+            "collected": row["id"] in collected_by_parcel,
+            "delivered_at": row["delivered_at"],
+            "history": history_by_parcel.get(row["id"], []),
+        })
+
+    return result
+
+
 @cod_router.post("/settle")
 def cod_settle(body: SettleIn):
     """Mark a rider's settlement day as settled. Idempotent."""

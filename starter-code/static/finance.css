@@ -184,6 +184,16 @@ tr.flagged td.variance {
     color: #065f46;
 }
 
+.badge-warning {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #92400e;
+}
+
 /* Settle button */
 .btn-settle {
     padding: 0.35rem 0.9rem;
@@ -213,6 +223,141 @@ tr.flagged td.variance {
     color: #9ca3af;
     padding: 2rem;
     font-style: italic;
+}
+
+/* Expand row */
+.summary-row {
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.summary-row:hover {
+    background: #f0f4f8;
+}
+
+tr.flagged.summary-row:hover {
+    background: #fee2e2;
+}
+
+.expand-icon {
+    display: inline-block;
+    width: 1rem;
+    font-size: 0.7rem;
+    color: #6b7280;
+    transition: transform 0.2s;
+}
+
+.summary-row.expanded .expand-icon {
+    color: #2563eb;
+}
+
+.rider-cell {
+    font-weight: 600;
+}
+
+/* Detail row */
+.detail-row {
+    background: #f8fafc;
+}
+
+.detail-row.hidden {
+    display: none;
+}
+
+.detail-cell {
+    padding: 0.5rem 1rem 1rem 2.5rem !important;
+}
+
+.detail-content {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #fff;
+    padding: 0.75rem;
+    overflow-x: auto;
+}
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.detail-table th {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.78rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-table td {
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.detail-table code {
+    font-size: 0.78rem;
+    background: #e2e8f0;
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+}
+
+.detail-table .missing-collection {
+    background: #fef2f2;
+}
+
+.detail-table .has-variance {
+    background: #fffbeb;
+}
+
+.detail-error {
+    color: #dc2626;
+    font-weight: 600;
+    padding: 0.5rem;
+}
+
+.detail-empty {
+    color: #9ca3af;
+    font-style: italic;
+    padding: 0.5rem;
+}
+
+/* Status timeline */
+.status-timeline {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+}
+
+.status-step {
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.status-step.status-current {
+    font-weight: 700;
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-step.status-delivered {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-step.status-failed {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-arrow {
+    color: #9ca3af;
+    font-size: 0.7rem;
 }
 
 /* Footer */
