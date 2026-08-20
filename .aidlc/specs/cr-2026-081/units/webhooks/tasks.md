@@ -88,17 +88,18 @@
 
 ## Phase 6: Tests
 
-- [ ] 6. Write integration tests for webhook functionality
-  - Create `tests/test_webhooks.py`
-  - Test subscription creation (POST, 201)
-  - Test subscription update (POST same merchant_id, 200)
-  - Test subscription get (GET, 200 + 404)
-  - Test webhook dispatch on status update (mock httpx.AsyncClient to capture POST)
-  - Test HMAC signature computation (known input → known output)
-  - Test delivery log query (GET /webhooks/deliveries)
-  - Test retry behavior (mock httpx returning 500, verify attempts increment and state transitions)
-  - Verify all 3 existing tests still pass unmodified
-  - **Files**: `tests/test_webhooks.py` (new)
+- [x] 6. Write integration tests for webhook functionality ✅ (verified 2026-08-20 — 21 passed, 0 failed)
+  - Create `tests/test_webhooks.py` ✅ (18 test cases)
+  - Test subscription creation (POST, 201) ✅
+  - Test subscription update (POST same merchant_id, 200) ✅
+  - Test subscription get (GET, 200 + 404) ✅
+  - Test webhook dispatch on status update (mock httpx.AsyncClient to capture POST) ✅
+  - Test HMAC signature computation (known input → known output) ✅
+  - Test delivery log query (GET /webhooks/deliveries) ✅
+  - Test retry behavior (mock httpx returning 500, verify attempts increment and state transitions) ✅
+  - Verify all 3 existing tests still pass unmodified ✅
+  - Added `tests/conftest.py` — session-scoped fixture wipes webhook tables so the persistent DB can't leave a stale subscription that makes update_status fire a real webhook and hang
+  - **Files**: `tests/test_webhooks.py` (new), `tests/conftest.py` (new)
   - **Ref**: design/components.md, design/api-spec.md
   - **Stories**: US-001, US-002, US-003, US-004
 

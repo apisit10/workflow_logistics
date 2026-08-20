@@ -41,3 +41,8 @@
 - **Action**: D4 decisions filled (recommendations), tasks generated (7 tasks, 6 phases), approved
 - **Artifacts**: decisions-tasks.md, tasks.md
 - **Outcome**: Tasks approved. Ready for implementation.
+
+### [2026-08-20T04:00:00Z] Implement (Webhooks): T6 complete
+- **Phase**: Implement
+- **Action**: Task-complete — T6 integration tests (see units/webhooks/audit.md)
+- **Outcome**: 21 passed / 0 failed. All 7 webhooks tasks (T1–T7) complete.
