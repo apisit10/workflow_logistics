@@ -11,7 +11,7 @@
 
 ## Phase 1: Data Model
 
-- [ ] 1. Add webhook tables to db.py
+- [x] 1. Add webhook tables to db.py
   - Add `webhook_subscriptions` table definition (id, merchant_id UNIQUE, callback_url, secret, active, created_at, updated_at)
   - Add `webhook_deliveries` table definition (id, event_id, merchant_id, parcel_id, status, payload, state, attempts, max_attempts, next_attempt_at, last_http_status, last_error, created_at, delivered_at, failed_at)
   - Existing `init_db()` with `metadata.create_all()` picks up new tables automatically
@@ -23,7 +23,7 @@
 
 ## Phase 2: Subscription API
 
-- [ ] 2. Create webhook module with subscription endpoints
+- [x] 2. Create webhook module with subscription endpoints
   - Create `app/webhooks.py` with FastAPI APIRouter
   - Add Pydantic models: `SubscriptionIn(merchant_id, callback_url, secret)`
   - Implement `POST /webhooks/subscriptions` — upsert (201 if new, 200 if existing)
@@ -37,7 +37,7 @@
 
 ## Phase 3: Dispatch and Signing
 
-- [ ] 3. Implement webhook dispatch with HMAC signing
+- [x] 3. Implement webhook dispatch with HMAC signing
   - Implement `compute_signature(payload: dict, secret: str) -> str` — HMAC-SHA256, returns `sha256=<hex>`
   - Use deterministic JSON: `json.dumps(payload, separators=(",",":"), sort_keys=True)`
   - Implement `dispatch_webhook(parcel_id, status, merchant_id)`:
@@ -62,7 +62,7 @@
 
 ## Phase 4: Integration with Status Update
 
-- [ ] 4. Hook webhook dispatch into existing update_status handler
+- [x] 4. Hook webhook dispatch into existing update_status handler
   - Add `BackgroundTasks` parameter to `update_status` handler
   - After DB write and before return: `background_tasks.add_task(dispatch_webhook, parcel_id, body.status, row["merchant_id"])`
   - Response shape and timing unchanged — background task fires after response sent
@@ -76,7 +76,7 @@
 
 ## Phase 5: Delivery Log
 
-- [ ] 5. Implement delivery log query endpoint
+- [x] 5. Implement delivery log query endpoint
   - Implement `GET /webhooks/deliveries?merchant_id={id}&parcel_id={id}` (parcel_id optional)
   - Return list of delivery records: event_id, parcel_id, merchant_id, status, state, attempts, last_http_status, created_at, delivered_at, failed_at
   - Filter by merchant_id (required), optionally by parcel_id
@@ -103,10 +103,10 @@
   - **Stories**: US-001, US-002, US-003, US-004
 
 - [ ] 7. Verify backward compatibility
-  - Run `python -m pytest` — all existing tests must pass
-  - Verify `POST /parcels` response shape unchanged
-  - Verify `GET /parcels/{id}` response shape unchanged
-  - Verify `PUT /parcels/{id}/status` response shape unchanged (only side effect added)
+  - Run `python -m pytest` — all existing tests must pass ✅ (verified 2026-08-20)
+  - Verify `POST /parcels` response shape unchanged ✅
+  - Verify `GET /parcels/{id}` response shape unchanged ✅
+  - Verify `PUT /parcels/{id}/status` response shape unchanged (only side effect added) ✅
   - **Files**: `tests/test_parcels.py` (read-only verification)
   - **Ref**: requirements.md § Non-Functional Notes
   - **Stories**: All (backward compat constraint)
