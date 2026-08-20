@@ -1,13 +1,24 @@
+from contextlib import asynccontextmanager
 from datetime import datetime
 
 import sqlalchemy as sa
-from fastapi import FastAPI, HTTPException
+from fastapi import BackgroundTasks, FastAPI, HTTPException
 from pydantic import BaseModel
 
 from .db import cod_collections, engine, init_db, parcels, status_history
+from .webhooks import dispatch_webhook, retry_pending_deliveries, router as webhook_router
 
-app = FastAPI(title="ParcelTrack", version="1.4.2")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Startup: retry any pending webhook deliveries."""
+    await retry_pending_deliveries()
+    yield
+
+
+app = FastAPI(title="ParcelTrack", version="1.4.2", lifespan=lifespan)
 init_db()
+app.include_router(webhook_router)
 
 
 def now() -> str:
@@ -62,7 +73,7 @@ def get_parcel(parcel_id: str):
 
 
 @app.put("/parcels/{parcel_id}/status")
-def update_status(parcel_id: str, body: StatusIn):
+def update_status(parcel_id: str, body: StatusIn, background_tasks: BackgroundTasks):
     # NOTE: accepts whatever status string the caller sends. The rider app team
     # said they validate on their side. (TODO from 2024, nobody remembers why.)
     with engine.begin() as conn:
@@ -74,6 +85,8 @@ def update_status(parcel_id: str, body: StatusIn):
             values["rider_id"] = body.rider_id
         conn.execute(parcels.update().where(parcels.c.id == parcel_id).values(**values))
         conn.execute(status_history.insert().values(parcel_id=parcel_id, status=body.status, note=body.note, at=now()))
+        merchant_id = row["merchant_id"]
+    background_tasks.add_task(dispatch_webhook, parcel_id, body.status, merchant_id)
     return {"id": parcel_id, "status": body.status}
 
 

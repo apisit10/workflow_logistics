@@ -36,6 +36,36 @@ cod_collections = sa.Table(
     sa.Column("collected_at", sa.String, nullable=False),
 )
 
+webhook_subscriptions = sa.Table(
+    "webhook_subscriptions", metadata,
+    sa.Column("id", sa.Integer, primary_key=True, autoincrement=True),
+    sa.Column("merchant_id", sa.String, nullable=False, unique=True),
+    sa.Column("callback_url", sa.String, nullable=False),
+    sa.Column("secret", sa.String, nullable=False),
+    sa.Column("active", sa.Boolean, nullable=False, default=True),
+    sa.Column("created_at", sa.String, nullable=False),
+    sa.Column("updated_at", sa.String, nullable=False),
+)
+
+webhook_deliveries = sa.Table(
+    "webhook_deliveries", metadata,
+    sa.Column("id", sa.Integer, primary_key=True, autoincrement=True),
+    sa.Column("event_id", sa.String, nullable=False, index=True),
+    sa.Column("merchant_id", sa.String, nullable=False, index=True),
+    sa.Column("parcel_id", sa.String, nullable=False, index=True),
+    sa.Column("status", sa.String, nullable=False),
+    sa.Column("payload", sa.String, nullable=False),
+    sa.Column("state", sa.String, nullable=False, default="pending"),
+    sa.Column("attempts", sa.Integer, nullable=False, default=0),
+    sa.Column("max_attempts", sa.Integer, nullable=False, default=5),
+    sa.Column("next_attempt_at", sa.String, nullable=True),
+    sa.Column("last_http_status", sa.Integer, nullable=True),
+    sa.Column("last_error", sa.String, nullable=True),
+    sa.Column("created_at", sa.String, nullable=False),
+    sa.Column("delivered_at", sa.String, nullable=True),
+    sa.Column("failed_at", sa.String, nullable=True),
+)
+
 
 def init_db() -> None:
     metadata.create_all(engine)
