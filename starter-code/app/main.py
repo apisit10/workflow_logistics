@@ -4,10 +4,20 @@ import sqlalchemy as sa
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
+from pathlib import Path
+
+from starlette.staticfiles import StaticFiles
+
 from .db import cod_collections, engine, init_db, parcels, status_history
+from .finance import finance_router
 
 app = FastAPI(title="ParcelTrack", version="1.4.2")
 init_db()
+
+# Finance screen
+app.include_router(finance_router)
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
 def now() -> str:

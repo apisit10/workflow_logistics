@@ -1,0 +1,265 @@
+/* COD Reconciliation — Finance Screen */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f5f7fa;
+    color: #1a1a2e;
+    line-height: 1.6;
+    padding: 2rem;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+header .subtitle {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.controls label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.controls input[type="date"] {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+#btn-load {
+    padding: 0.5rem 1.25rem;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+#btn-load:hover {
+    background: #1d4ed8;
+}
+
+#btn-load:active {
+    background: #1e40af;
+}
+
+.status-msg {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.status-msg.error {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+/* Table */
+.table-container {
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+thead {
+    background: #f9fafb;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+    white-space: nowrap;
+}
+
+th.num {
+    text-align: right;
+}
+
+td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+}
+
+td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+tbody tr:hover {
+    background: #f9fafb;
+}
+
+/* Flagged rows — must stand out immediately */
+tr.flagged {
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+}
+
+tr.flagged:hover {
+    background: #fee2e2;
+}
+
+tr.flagged td.variance {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+/* Settled indicator */
+.badge-settled {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge-unsettled {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Flag badge */
+.badge-flagged {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-ok {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* Settle button */
+.btn-settle {
+    padding: 0.35rem 0.9rem;
+    background: #10b981;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-settle:hover {
+    background: #059669;
+}
+
+.btn-settle:disabled {
+    background: #d1d5db;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+/* Empty state */
+.empty-row td {
+    text-align: center;
+    color: #9ca3af;
+    padding: 2rem;
+    font-style: italic;
+}
+
+/* Footer */
+footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+    color: #9ca3af;
+    font-size: 0.8rem;
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: #fff;
+        padding: 0.5rem;
+    }
+
+    header .subtitle,
+    .controls button,
+    .btn-settle,
+    footer {
+        display: none;
+    }
+
+    .table-container {
+        box-shadow: none;
+    }
+
+    tr.flagged {
+        background: #fff !important;
+        border-left: 3px solid #000;
+    }
+
+    tr.flagged td.variance {
+        font-weight: 700;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    th, td {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+}

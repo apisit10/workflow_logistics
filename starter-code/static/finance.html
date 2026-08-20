@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COD Reconciliation — ParcelTrack Finance</title>
+    <link rel="stylesheet" href="/static/finance.css">
+</head>
+<body>
+    <header>
+        <h1>COD Reconciliation</h1>
+        <p class="subtitle">ParcelTrack Finance</p>
+    </header>
+
+    <main>
+        <section class="controls">
+            <label for="date-picker">Settlement Date:</label>
+            <input type="date" id="date-picker">
+            <button id="btn-load" type="button">Load</button>
+            <span id="status-msg" class="status-msg"></span>
+        </section>
+
+        <section class="table-container">
+            <table id="summary-table">
+                <thead>
+                    <tr>
+                        <th>Rider</th>
+                        <th class="num">Parcels</th>
+                        <th class="num">Expected (THB)</th>
+                        <th class="num">Recorded (THB)</th>
+                        <th class="num">Variance (THB)</th>
+                        <th>Flagged</th>
+                        <th>Settled</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="summary-body">
+                    <tr class="empty-row">
+                        <td colspan="8">Select a date and click Load</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>ParcelTrack v1.4.2 — Finance Module</p>
+    </footer>
+
+    <script src="/static/finance.js"></script>
+</body>
+</html>
