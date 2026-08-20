@@ -263,9 +263,9 @@ Browser-based page for finance staff to view COD summary and mark riders as sett
 - [ ] All 3 original tests in `test_parcels.py` still pass (unmodified)
 
 ### Dev C ✅ when:
-- [ ] `GET /cod/summary?date=2026-09-15` matches expected-cod-summary.csv exactly
-- [ ] `GET /cod/summary?date=2026-09-16` returns exactly 3 rows (proves cutoff)
-- [ ] `POST /cod/settle` marks rider as settled (idempotent)
+- [x] `GET /cod/summary?date=2026-09-15` matches expected-cod-summary.csv exactly
+- [x] `GET /cod/summary?date=2026-09-16` returns exactly 3 rows (proves cutoff)
+- [x] `POST /cod/settle` marks rider as settled (idempotent)
 - [ ] All tests in `test_cod.py` pass
 
 ### Dev D ✅ when:

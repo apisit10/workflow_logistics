@@ -11,6 +11,7 @@ from starlette.staticfiles import StaticFiles
 
 from .db import cod_collections, engine, init_db, parcels, status_history
 from .finance import finance_router
+from .cod import cod_router
 from .webhooks import dispatch_webhook, retry_pending_deliveries, router as webhook_router
 
 
@@ -24,6 +25,9 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="ParcelTrack", version="1.4.2", lifespan=lifespan)
 init_db()
 app.include_router(webhook_router)
+
+# COD reconciliation
+app.include_router(cod_router)
 
 # Finance screen
 app.include_router(finance_router)

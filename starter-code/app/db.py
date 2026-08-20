@@ -84,6 +84,16 @@ webhook_deliveries = sa.Table(
     sa.Column("failed_at", sa.String, nullable=True),
 )
 
+cod_settlements = sa.Table(
+    "cod_settlements", metadata,
+    sa.Column("id", sa.Integer, primary_key=True, autoincrement=True),
+    sa.Column("rider_id", sa.String, nullable=False),
+    sa.Column("date", sa.String, nullable=False),  # YYYY-MM-DD
+    sa.Column("settled_at", sa.String, nullable=False),
+    sa.Column("settled_by", sa.String, nullable=True),
+    sa.UniqueConstraint("rider_id", "date", name="uq_rider_date"),
+)
+
 
 def init_db() -> None:
     metadata.create_all(engine)

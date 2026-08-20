@@ -303,7 +303,6 @@ class TestFinancePage:
 # DEV C — COD SUMMARY + SETTLE (will pass after Dev C merges)
 # ═══════════════════════════════════════════════════════════════════════════════
 
-@pytest.mark.skip(reason="Waiting for Dev C to merge app/cod.py")
 class TestCodSummary:
     """COD reconciliation endpoints.
 
