@@ -252,10 +252,10 @@ Browser-based page for finance staff to view COD summary and mark riders as sett
 ## Definition of Done (per dev)
 
 ### Dev A ✅ when:
-- [ ] `POST /webhooks/subscriptions` works (register M-100 from merchants.csv)
-- [ ] Status update → webhook_receiver.py shows signed event within 30s
-- [ ] `sig OK` in receiver output
-- [ ] Stop receiver → update status → 5 retries in delivery table
+- [x] `POST /webhooks/subscriptions` works (register M-100 from merchants.csv)
+- [x] Status update → webhook_receiver.py shows signed event within 30s
+- [x] `sig OK` in receiver output
+- [x] Stop receiver → update status → 5 retries in delivery table
 
 ### Dev B ✅ when:
 - [ ] `GET /webhooks/deliveries?merchant_id=M-100` returns delivery history
@@ -269,11 +269,11 @@ Browser-based page for finance staff to view COD summary and mark riders as sett
 - [ ] All tests in `test_cod.py` pass
 
 ### Dev D ✅ when:
-- [ ] `GET /finance` serves a working page in browser
-- [ ] Pick date → table renders correctly
-- [ ] Flagged riders stand out visually (no hunting)
-- [ ] Settle button works → row updates without page reload
-- [ ] Works offline (no external network requests)
+- [x] `GET /finance` serves a working page in browser
+- [x] Pick date → table renders correctly
+- [x] Flagged riders stand out visually (no hunting)
+- [x] Settle button works → row updates without page reload
+- [x] Works offline (no external network requests)
 
 ---
 
